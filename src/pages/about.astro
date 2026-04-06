@@ -1,0 +1,705 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+
+import teamImage from "../assets/hero/team-guides.png";
+import campsiteImage from "../assets/gallery/campsite-twilight.png";
+import heroImage from "../assets/hero/kilimanjaro-sunrise.png";
+
+const milestones = [
+  {
+    year: "2013",
+    title: "The First Summit",
+    description:
+      "Jeremy led his first Kilimanjaro expedition — a life-changing journey that sparked a mission to share the mountain with others.",
+  },
+  {
+    year: "2015",
+    title: "Safari Launch",
+    description:
+      "Expanded beyond mountaineering to include expert-guided Serengeti and Ngorongoro Crater safari packages.",
+  },
+  {
+    year: "2018",
+    title: "Local Adventures",
+    description:
+      "Launched our Carolina-based hiking and backpacking program, bringing expert guiding to South Mountains, Stone Mountain, and Pisgah.",
+  },
+  {
+    year: "2022",
+    title: "The Lunch Project",
+    description:
+      "Deepened our partnership with The Lunch Project, combining adventure travel with meaningful mission trips to Tanzanian communities.",
+  },
+  {
+    year: "2024",
+    title: "10+ Tanzania Trips",
+    description:
+      "Crossed the milestone of 10 Tanzania expeditions — Kilimanjaro summits, Serengeti safaris, Ngorongoro Crater visits, and mission trips.",
+  },
+];
+
+const team = [
+  {
+    name: "Jeremy Early",
+    role: "Founder & Lead Guide",
+    bio: "App State Recreation Management graduate, 10+ year Boy Scout troop leader, and veteran of ~10 Tanzania expeditions. Jeremy's passion for the outdoors and service drives everything we do.",
+    initials: "JE",
+  },
+  {
+    name: "Charlie Reiney",
+    role: "Assistant Guide & CTO",
+    bio: "Part trail guide, part tech lead. Charlie keeps our adventures running smoothly on the mountain and behind the scenes — building the systems that power All Point.",
+    initials: "CR",
+  },
+  {
+    name: "Ernest Philemon Mmbaga",
+    role: "Tanzania In-Country Coordinator",
+    bio: "Ernest is our boots-on-the-ground partner in Tanzania — coordinating logistics, local guides, and operations to ensure every expedition runs seamlessly from arrival to departure.",
+    initials: "EM",
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="Learn about All Point Adventures — our story, mission, team, and commitment to responsible adventure travel."
+>
+  <!-- Page Hero -->
+  <section class="page-hero" id="about-hero">
+    <div class="page-hero__bg">
+      <Image
+        src={heroImage}
+        alt="Mountain landscape"
+        width={1920}
+        height={600}
+        class="page-hero__image"
+        loading="eager"
+      />
+      <div class="page-hero__overlay"></div>
+    </div>
+    <div class="container page-hero__content">
+      <span class="hero__eyebrow">Our Story</span>
+      <h1 class="page-hero__title">Adventure With Purpose</h1>
+      <p class="page-hero__subtitle">
+        Born on the slopes of Kilimanjaro, driven by a passion for the outdoors
+        and a commitment to the communities we visit.
+      </p>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="section" id="mission">
+    <div class="container">
+      <div class="about-split reveal">
+        <div class="about-split__text">
+          <span class="section-eyebrow">Who We Are</span>
+          <h2 class="section-title">More Than a Travel Company</h2>
+          <p>
+            All Point Adventures was founded by <strong>Jeremy Early</strong> on a
+            simple belief: the best adventures transform you. Not just the landscapes
+            you see, but the people you meet, the limits you push past, and the stories
+            you carry home.
+          </p>
+          <p>
+            We specialize in expert-guided expeditions to East Africa — from
+            Kilimanjaro summit climbs to Serengeti and Ngorongoro Crater safaris
+            — alongside curated hiking and backpacking trips in the mountains of
+            North Carolina. We also partner with <strong
+              >The Lunch Project</strong
+            > to combine adventure travel with meaningful mission work in Tanzanian
+            communities.
+          </p>
+          <p>
+            Every trip we run is small-group, personally guided, and designed to
+            immerse you in the real experience — not the tourist version. We
+            partner with local communities, employ local guides, and give back
+            to the places that make our adventures possible.
+          </p>
+        </div>
+        <div class="about-split__image">
+          <Image
+            src={teamImage}
+            alt="Our team of adventure guides"
+            width={600}
+            height={450}
+            class="about-rounded-image"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder Section -->
+  <section class="section founder-section" id="founder">
+    <div class="container">
+      <div class="about-split about-split--reverse reveal">
+        <div class="about-split__text">
+          <span class="section-eyebrow">Meet the Founder</span>
+          <h2 class="section-title">Jeremy Early</h2>
+          <p>
+            Jeremy's love for the outdoors was forged in the mountains of North
+            Carolina and shaped by over a decade of Boy Scout troop leadership.
+            He studied <strong
+              >Recreation Management at Appalachian State University</strong
+            >, where he developed the skills to turn his passion into a
+            profession.
+          </p>
+          <p>
+            With dozens of trips to Tanzania under his belt — including
+            Kilimanjaro summit climbs, Serengeti and Ngorongoro Crater safaris,
+            and mission trips with <strong>The Lunch Project</strong> — Jeremy brings
+            a rare combination of adventure expertise and heart for service to every
+            expedition.
+          </p>
+          <p>
+            When he's not guiding in East Africa, Jeremy leads local hiking and
+            backpacking trips in the North Carolina mountains — from the rugged
+            trails of South Mountains State Park to the granite domes of Stone
+            Mountain — always within easy reach of Charlotte.
+          </p>
+          <div class="founder-highlights">
+            <div class="founder-highlight">
+              <span class="founder-highlight__icon">🎓</span>
+              <span>App State — Recreation Management</span>
+            </div>
+            <div class="founder-highlight">
+              <span class="founder-highlight__icon">⚜️</span>
+              <span>10+ Years Boy Scout Troop Leader</span>
+            </div>
+            <div class="founder-highlight">
+              <span class="founder-highlight__icon">🌍</span>
+              <span>~10 Tanzania Expeditions</span>
+            </div>
+            <div class="founder-highlight">
+              <span class="founder-highlight__icon">❤️</span>
+              <span>The Lunch Project Partner</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-split__image">
+          <div class="founder-avatar-large">
+            <span>JE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section class="section values-strip" id="core-values">
+    <div class="container">
+      <div class="values-strip__grid reveal">
+        <div class="values-strip__item">
+          <div class="values-strip__icon">🏔️</div>
+          <h3>Safety First</h3>
+          <p>
+            Certified guides, proven protocols, and conservative summit
+            strategies ensure you reach the top — and get home safely.
+          </p>
+        </div>
+        <div class="values-strip__item">
+          <div class="values-strip__icon">🤝</div>
+          <h3>Community Driven</h3>
+          <p>
+            We employ local guides and porters at fair wages and invest directly
+            in Tanzanian education and clean water projects.
+          </p>
+        </div>
+        <div class="values-strip__item">
+          <div class="values-strip__icon">🌱</div>
+          <h3>Tread Lightly</h3>
+          <p>
+            Leave No Trace principles, carbon-offset options, and sustainable
+            camp practices — because these places deserve to last.
+          </p>
+        </div>
+        <div class="values-strip__item">
+          <div class="values-strip__icon">⭐</div>
+          <h3>Personal Touch</h3>
+          <p>
+            Small groups, flexible itineraries, and guides who know your name.
+            This is adventure, not assembly-line tourism.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="section timeline-section" id="our-journey">
+    <div class="container">
+      <div class="section-header section-header--center reveal">
+        <span class="section-eyebrow">Our Journey</span>
+        <h2 class="section-title">Milestones Along the Way</h2>
+      </div>
+      <div class="timeline reveal">
+        {
+          milestones.map((m, i) => (
+            <div
+              class={`timeline__item ${i % 2 === 0 ? "timeline__item--left" : "timeline__item--right"}`}
+            >
+              <div class="timeline__marker">
+                <span class="timeline__year">{m.year}</span>
+              </div>
+              <div class="timeline__content">
+                <h3 class="timeline__title">{m.title}</h3>
+                <p class="timeline__description">{m.description}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section" id="our-team">
+    <div class="container">
+      <div class="section-header section-header--center reveal">
+        <span class="section-eyebrow">The Team</span>
+        <h2 class="section-title">The All Point Team</h2>
+        <p class="section-subtitle">
+          Led by Jeremy and supported by experienced local partners in Tanzania,
+          our team brings deep knowledge and genuine passion to every adventure.
+        </p>
+      </div>
+      <div class="team-grid reveal">
+        {
+          team.map((member) => (
+            <div class="team-card">
+              <div class="team-card__avatar">{member.initials}</div>
+              <h3 class="team-card__name">{member.name}</h3>
+              <span class="team-card__role">{member.role}</span>
+              <p class="team-card__bio">{member.bio}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner" id="about-cta">
+    <div class="container cta-banner__inner">
+      <div class="cta-banner__content reveal">
+        <h2 class="cta-banner__title">
+          Let's Plan Your<br />Adventure Together
+        </h2>
+        <p class="cta-banner__text">
+          Have questions? Want a custom itinerary? We'd love to hear from you.
+        </p>
+        <a
+          href="/contact"
+          class="btn btn--accent btn--lg"
+          id="about-cta-contact">Get in Touch</a
+        >
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* --- Page Hero (reusable) --- */
+  .page-hero {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: var(--space-3xl);
+    margin-bottom: 0;
+  }
+
+  .page-hero__bg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .page-hero__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+
+  .page-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(26, 29, 35, 0.3) 0%,
+      rgba(26, 29, 35, 0.7) 100%
+    );
+  }
+
+  .page-hero__content {
+    position: relative;
+    z-index: 1;
+    padding-top: calc(var(--header-height) + var(--space-3xl));
+  }
+
+  .hero__eyebrow {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-accent-light);
+    margin-bottom: var(--space-md);
+  }
+
+  .page-hero__title {
+    font-size: var(--text-6xl);
+    font-weight: 900;
+    color: var(--color-white);
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-md);
+  }
+
+  .page-hero__subtitle {
+    font-size: var(--text-xl);
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 0;
+  }
+
+  /* --- About Split --- */
+  .about-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4xl);
+    align-items: center;
+  }
+
+  .about-split__text p {
+    color: var(--color-text-light);
+    line-height: 1.8;
+  }
+
+  .about-rounded-image {
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    height: auto;
+  }
+
+  /* --- Values Strip --- */
+  .values-strip {
+    background: var(--color-bg-warm);
+  }
+
+  .values-strip__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .values-strip__item {
+    text-align: center;
+    padding: var(--space-xl);
+  }
+
+  .values-strip__icon {
+    font-size: 2rem;
+    margin-bottom: var(--space-md);
+  }
+
+  .values-strip__item h3 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-sm);
+  }
+
+  .values-strip__item p {
+    font-size: var(--text-sm);
+    color: var(--color-text-light);
+    line-height: 1.7;
+    margin-bottom: 0;
+  }
+
+  /* --- Timeline --- */
+  .timeline-section {
+    background: var(--color-white);
+  }
+
+  .timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--space-xl) 0;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--color-border);
+    transform: translateX(-50%);
+  }
+
+  .timeline__item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: var(--space-2xl);
+    position: relative;
+  }
+
+  .timeline__item--left {
+    flex-direction: row;
+    padding-right: calc(50% + var(--space-2xl));
+  }
+
+  .timeline__item--right {
+    flex-direction: row-reverse;
+    padding-left: calc(50% + var(--space-2xl));
+  }
+
+  .timeline__marker {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+  }
+
+  .timeline__year {
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-white);
+  }
+
+  .timeline__content {
+    background: var(--color-bg);
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .timeline__title {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-sm);
+  }
+
+  .timeline__description {
+    font-size: var(--text-sm);
+    color: var(--color-text-light);
+    line-height: 1.7;
+    margin-bottom: 0;
+  }
+
+  /* --- Team --- */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
+  }
+
+  /* --- Founder Section --- */
+  .founder-section {
+    background: var(--color-white);
+  }
+
+  .about-split--reverse {
+    direction: rtl;
+  }
+
+  .about-split--reverse > * {
+    direction: ltr;
+  }
+
+  .founder-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+  }
+
+  .founder-highlight {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  .founder-highlight__icon {
+    font-size: 1.25rem;
+  }
+
+  .founder-avatar-large {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(
+      135deg,
+      var(--color-primary-dark) 0%,
+      var(--color-secondary-dark) 100%
+    );
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: var(--text-6xl);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .team-card {
+    text-align: center;
+    padding: var(--space-2xl) var(--space-lg);
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-base);
+  }
+
+  .team-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+
+  .team-card__avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(
+      135deg,
+      var(--color-primary-dark) 0%,
+      var(--color-secondary-dark) 100%
+    );
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--space-lg);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--text-xl);
+  }
+
+  .team-card__name {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-xs);
+  }
+
+  .team-card__role {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--color-primary);
+    font-weight: 500;
+    margin-bottom: var(--space-md);
+  }
+
+  .team-card__bio {
+    font-size: var(--text-sm);
+    color: var(--color-text-light);
+    line-height: 1.7;
+    margin-bottom: 0;
+  }
+
+  /* --- CTA Banner (scoped duplication from home) --- */
+  .cta-banner {
+    background: linear-gradient(
+      135deg,
+      var(--color-primary-dark) 0%,
+      var(--color-secondary-dark) 100%
+    );
+    padding: var(--space-5xl) 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-banner__inner {
+    text-align: center;
+  }
+
+  .cta-banner__title {
+    font-size: var(--text-5xl);
+    font-weight: 900;
+    color: var(--color-white);
+    margin-bottom: var(--space-lg);
+    letter-spacing: -0.02em;
+  }
+
+  .cta-banner__text {
+    font-size: var(--text-lg);
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 600px;
+    margin: 0 auto var(--space-2xl);
+    line-height: 1.7;
+  }
+
+  /* --- Responsive --- */
+  @media (max-width: 1024px) {
+    .values-strip__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .team-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .founder-highlights {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .page-hero {
+      min-height: 340px;
+    }
+    .page-hero__title {
+      font-size: var(--text-4xl);
+    }
+    .about-split {
+      grid-template-columns: 1fr;
+      gap: var(--space-2xl);
+    }
+    .values-strip__grid {
+      grid-template-columns: 1fr;
+    }
+    .team-grid {
+      grid-template-columns: 1fr;
+    }
+    .about-split--reverse {
+      direction: ltr;
+    }
+    .founder-avatar-large {
+      width: 150px;
+      height: 150px;
+      font-size: var(--text-4xl);
+    }
+
+    .timeline::before {
+      left: 24px;
+    }
+    .timeline__item--left,
+    .timeline__item--right {
+      padding-left: 80px;
+      padding-right: 0;
+      flex-direction: row;
+    }
+    .timeline__marker {
+      left: 24px;
+      width: 48px;
+      height: 48px;
+    }
+
+    .cta-banner__title {
+      font-size: var(--text-3xl);
+    }
+  }
+</style>

@@ -1,0 +1,345 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+
+import heroImage from '../assets/hero/kilimanjaro-sunrise.png';
+import campsiteImage from '../assets/gallery/campsite-twilight.png';
+import lionImage from '../assets/gallery/lion-serengeti.png';
+import summitCelebImage from '../assets/gallery/summit-celebration.png';
+import waterfallImage from '../assets/gallery/waterfall-nc.png';
+import safariImage from '../assets/trips/safari-serengeti.png';
+import summitImage from '../assets/trips/kilimanjaro-summit.png';
+import hikingImage from '../assets/trips/hiking-nc.png';
+
+const galleryItems = [
+  { image: summitCelebImage, alt: "Climbers celebrating at Uhuru Peak, Kilimanjaro summit", caption: "Uhuru Peak — 19,341 ft", category: "kilimanjaro" },
+  { image: lionImage, alt: "Male lion in the Serengeti at sunset", caption: "King of the Serengeti", category: "safari" },
+  { image: campsiteImage, alt: "Mountain campsite at twilight below Kilimanjaro", caption: "High Camp — Machame Route", category: "kilimanjaro" },
+  { image: safariImage, alt: "Elephants crossing the Serengeti plains", caption: "Serengeti Migration", category: "safari" },
+  { image: waterfallImage, alt: "Waterfall in the Blue Ridge Mountains", caption: "Blue Ridge Falls", category: "local" },
+  { image: summitImage, alt: "Hikers on the Kilimanjaro ridge at sunrise", caption: "Summit Ridge at Dawn", category: "kilimanjaro" },
+  { image: hikingImage, alt: "Autumn hiking in the Blue Ridge Mountains", caption: "Fall Colors — Blue Ridge", category: "local" },
+  { image: heroImage, alt: "Kilimanjaro at sunrise across the savanna", caption: "Kilimanjaro from the Savanna", category: "kilimanjaro" },
+];
+
+const categories = [
+  { id: "all", label: "All" },
+  { id: "kilimanjaro", label: "Kilimanjaro" },
+  { id: "safari", label: "Safari" },
+  { id: "local", label: "Local NC" },
+];
+---
+
+<BaseLayout title="Gallery" description="Explore stunning photography from our Kilimanjaro expeditions, Tanzania safaris, and North Carolina adventures.">
+
+  <!-- Page Hero -->
+  <section class="page-hero" id="gallery-hero">
+    <div class="page-hero__bg">
+      <Image src={campsiteImage} alt="Mountain campsite at twilight" width={1920} height={600} class="page-hero__image" loading="eager" />
+      <div class="page-hero__overlay"></div>
+    </div>
+    <div class="container page-hero__content">
+      <span class="hero__eyebrow">Photo Gallery</span>
+      <h1 class="page-hero__title">Moments That Define Adventure</h1>
+      <p class="page-hero__subtitle">Snapshots from summits, safaris, and trails — the moments our travelers carry with them forever.</p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section" id="gallery-section">
+    <div class="container">
+      <!-- Filters -->
+      <div class="gallery-filters reveal" id="gallery-filters">
+        {categories.map(cat => (
+          <button
+            class={`gallery-filter ${cat.id === 'all' ? 'gallery-filter--active' : ''}`}
+            data-filter={cat.id}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- Grid -->
+      <div class="gallery-grid reveal" id="gallery-grid">
+        {galleryItems.map((item, i) => (
+          <div class="gallery-item" data-category={item.category}>
+            <div class="gallery-item__inner">
+              <Image
+                src={item.image}
+                alt={item.alt}
+                width={600}
+                height={450}
+                class="gallery-item__image"
+              />
+              <div class="gallery-item__overlay">
+                <span class="gallery-item__caption">{item.caption}</span>
+                <span class="gallery-item__category tag">{item.category}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner" id="gallery-cta">
+    <div class="container cta-banner__inner">
+      <div class="cta-banner__content reveal">
+        <h2 class="cta-banner__title">See It for Yourself</h2>
+        <p class="cta-banner__text">Photos only tell part of the story. Join us and create your own unforgettable moments.</p>
+        <div class="cta-banner__actions">
+          <a href="/trips" class="btn btn--accent btn--lg" id="gallery-cta-trips">Browse Trips</a>
+          <a href="/contact" class="btn btn--secondary btn--lg" id="gallery-cta-contact">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  /* --- Page Hero --- */
+  .page-hero {
+    position: relative;
+    min-height: 380px;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: var(--space-3xl);
+  }
+
+  .page-hero__bg { position: absolute; inset: 0; }
+
+  .page-hero__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+
+  .page-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(26,29,35,0.3) 0%, rgba(26,29,35,0.7) 100%);
+  }
+
+  .page-hero__content {
+    position: relative;
+    z-index: 1;
+    padding-top: calc(var(--header-height) + var(--space-3xl));
+  }
+
+  .hero__eyebrow {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-accent-light);
+    margin-bottom: var(--space-md);
+  }
+
+  .page-hero__title {
+    font-size: var(--text-6xl);
+    font-weight: 900;
+    color: var(--color-white);
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-md);
+  }
+
+  .page-hero__subtitle {
+    font-size: var(--text-xl);
+    color: rgba(255,255,255,0.8);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 0;
+  }
+
+  /* --- Gallery Filters --- */
+  .gallery-filters {
+    display: flex;
+    gap: var(--space-sm);
+    justify-content: center;
+    margin-bottom: var(--space-2xl);
+    flex-wrap: wrap;
+  }
+
+  .gallery-filter {
+    padding: 0.6rem 1.5rem;
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--color-text-light);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .gallery-filter:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .gallery-filter--active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  /* --- Gallery Grid --- */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .gallery-item {
+    transition: opacity var(--transition-base), transform var(--transition-base);
+  }
+
+  .gallery-item.hidden {
+    display: none;
+  }
+
+  .gallery-item__inner {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    cursor: pointer;
+  }
+
+  .gallery-item__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+  }
+
+  .gallery-item__inner:hover .gallery-item__image {
+    transform: scale(1.08);
+  }
+
+  .gallery-item__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,29,35,0.75) 0%, transparent 50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--space-lg);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+  }
+
+  .gallery-item__inner:hover .gallery-item__overlay {
+    opacity: 1;
+  }
+
+  .gallery-item__caption {
+    font-family: var(--font-heading);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-white);
+    margin-bottom: var(--space-sm);
+  }
+
+  .gallery-item__category {
+    align-self: flex-start;
+  }
+
+  /* --- Masonry-ish feel: make some items taller --- */
+  .gallery-item:nth-child(1) .gallery-item__inner,
+  .gallery-item:nth-child(4) .gallery-item__inner {
+    aspect-ratio: 3 / 4;
+  }
+
+  .gallery-item:nth-child(1),
+  .gallery-item:nth-child(4) {
+    grid-row: span 2;
+  }
+
+  /* --- CTA Banner --- */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-secondary-dark) 100%);
+    padding: var(--space-5xl) 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-banner__inner { text-align: center; }
+
+  .cta-banner__title {
+    font-size: var(--text-5xl);
+    font-weight: 900;
+    color: var(--color-white);
+    margin-bottom: var(--space-lg);
+    letter-spacing: -0.02em;
+  }
+
+  .cta-banner__text {
+    font-size: var(--text-lg);
+    color: rgba(255,255,255,0.75);
+    max-width: 600px;
+    margin: 0 auto var(--space-2xl);
+    line-height: 1.7;
+  }
+
+  .cta-banner__actions {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+  }
+
+  /* --- Responsive --- */
+  @media (max-width: 1024px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .gallery-item:nth-child(1),
+    .gallery-item:nth-child(4) {
+      grid-row: span 1;
+    }
+
+    .gallery-item:nth-child(1) .gallery-item__inner,
+    .gallery-item:nth-child(4) .gallery-item__inner {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .page-hero__title { font-size: var(--text-4xl); }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .cta-banner__title { font-size: var(--text-3xl); }
+    .cta-banner__actions { flex-direction: column; align-items: center; }
+  }
+</style>
+
+<script>
+  // Gallery filter functionality
+  const filters = document.querySelectorAll('.gallery-filter');
+  const items = document.querySelectorAll('.gallery-item');
+
+  filters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter');
+
+      // Update active state
+      filters.forEach(f => f.classList.remove('gallery-filter--active'));
+      btn.classList.add('gallery-filter--active');
+
+      // Filter items
+      items.forEach(item => {
+        const category = item.getAttribute('data-category');
+        if (filter === 'all' || category === filter) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>

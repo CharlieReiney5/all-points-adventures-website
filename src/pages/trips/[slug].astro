@@ -1,0 +1,459 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const trips = await getCollection('trips');
+  return trips.map(trip => ({
+    params: { slug: trip.id },
+    props: { trip },
+  }));
+}
+
+const { trip } = Astro.props;
+const { Content } = await render(trip);
+
+const difficultyColors: Record<string, string> = {
+  'Easy': '--color-primary',
+  'Moderate': '--color-secondary',
+  'Challenging': '--color-accent-dark',
+};
+
+const categoryLabels: Record<string, string> = {
+  kilimanjaro: '🏔️ Kilimanjaro',
+  safari: '🦁 Safari',
+  local: '🌲 Local NC',
+};
+---
+
+<BaseLayout title={trip.data.title} description={trip.data.summary}>
+
+  <!-- Trip Hero -->
+  <section class="trip-hero" id="trip-hero">
+    <div class="trip-hero__bg">
+      <Image
+        src={trip.data.heroImage}
+        alt={trip.data.title}
+        width={1920}
+        height={700}
+        class="trip-hero__image"
+        loading="eager"
+      />
+      <div class="trip-hero__overlay"></div>
+    </div>
+    <div class="container trip-hero__content">
+      <div class="trip-hero__badges">
+        <span class="tag">{categoryLabels[trip.data.category] || trip.data.category}</span>
+        <span class="tag tag--gold">{trip.data.difficulty}</span>
+      </div>
+      <h1 class="trip-hero__title">{trip.data.title}</h1>
+      <p class="trip-hero__summary">{trip.data.summary}</p>
+      <div class="trip-hero__meta">
+        <div class="trip-meta__item">
+          <span class="trip-meta__label">Duration</span>
+          <span class="trip-meta__value">{trip.data.duration}</span>
+        </div>
+        <div class="trip-meta__item">
+          <span class="trip-meta__label">Destination</span>
+          <span class="trip-meta__value">{trip.data.destination}</span>
+        </div>
+        <div class="trip-meta__item">
+          <span class="trip-meta__label">Group Size</span>
+          <span class="trip-meta__value">{trip.data.groupSize}</span>
+        </div>
+        <div class="trip-meta__item">
+          <span class="trip-meta__label">Price</span>
+          <span class="trip-meta__value trip-meta__value--price">{trip.data.price}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trip Content -->
+  <section class="section trip-content-section" id="trip-content">
+    <div class="container">
+      <div class="trip-layout">
+
+        <!-- Main Content -->
+        <div class="trip-main reveal">
+          <!-- Highlights -->
+          <div class="trip-highlights">
+            <h2>Trip Highlights</h2>
+            <ul class="trip-highlights__list">
+              {trip.data.highlights.map((h: string) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Rendered Markdown Content -->
+          <div class="trip-body">
+            <Content />
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="trip-sidebar reveal">
+          <div class="trip-sidebar__card trip-sidebar__card--cta">
+            <h3 class="trip-sidebar__title">Ready to Go?</h3>
+            <p class="trip-sidebar__price">{trip.data.price}</p>
+            <p class="trip-sidebar__per">per person</p>
+            <a href="/contact" class="btn btn--primary btn--lg trip-sidebar__btn" id="trip-book-cta">Inquire Now</a>
+            <p class="trip-sidebar__note">No commitment — just tell us your dates and we'll plan it out.</p>
+          </div>
+
+          {trip.data.includes && (
+            <div class="trip-sidebar__card">
+              <h3 class="trip-sidebar__title-sm">What's Included</h3>
+              <ul class="trip-sidebar__list trip-sidebar__list--included">
+                {trip.data.includes.map((item: string) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {trip.data.excludes && (
+            <div class="trip-sidebar__card">
+              <h3 class="trip-sidebar__title-sm">Not Included</h3>
+              <ul class="trip-sidebar__list trip-sidebar__list--excluded">
+                {trip.data.excludes.map((item: string) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="trip-sidebar__card">
+            <h3 class="trip-sidebar__title-sm">Questions?</h3>
+            <p class="trip-sidebar__text">Our team is happy to help with any questions about this trip. Reach out anytime.</p>
+            <a href="/contact" class="btn btn--outline btn--sm">Contact Us</a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Back Link -->
+      <div class="trip-back reveal">
+        <a href="/trips" class="trip-back__link">← Back to All Trips</a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  /* --- Trip Hero --- */
+  .trip-hero {
+    position: relative;
+    min-height: 500px;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: var(--space-3xl);
+  }
+
+  .trip-hero__bg { position: absolute; inset: 0; }
+
+  .trip-hero__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+  }
+
+  .trip-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(26,29,35,0.2) 0%, rgba(26,29,35,0.8) 100%);
+  }
+
+  .trip-hero__content {
+    position: relative;
+    z-index: 1;
+    padding-top: calc(var(--header-height) + var(--space-3xl));
+  }
+
+  .trip-hero__badges {
+    display: flex;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+  }
+
+  .trip-hero__title {
+    font-size: var(--text-6xl);
+    font-weight: 900;
+    color: var(--color-white);
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-md);
+    max-width: 800px;
+  }
+
+  .trip-hero__summary {
+    font-size: var(--text-lg);
+    color: rgba(255,255,255,0.8);
+    max-width: 640px;
+    line-height: 1.7;
+    margin-bottom: var(--space-2xl);
+  }
+
+  .trip-hero__meta {
+    display: flex;
+    gap: var(--space-2xl);
+    flex-wrap: wrap;
+  }
+
+  .trip-meta__item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .trip-meta__label {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.5);
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .trip-meta__value {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--color-white);
+  }
+
+  .trip-meta__value--price {
+    color: var(--color-accent-light);
+  }
+
+  /* --- Trip Layout --- */
+  .trip-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: var(--space-3xl);
+    align-items: start;
+  }
+
+  /* --- Trip Highlights --- */
+  .trip-highlights {
+    background: var(--color-primary-subtle);
+    border: 1px solid rgba(27,115,64,0.12);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2xl);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .trip-highlights h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-lg);
+    color: var(--color-primary-dark);
+  }
+
+  .trip-highlights__list {
+    list-style: none;
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .trip-highlights__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+    font-size: var(--text-base);
+    color: var(--color-text);
+    line-height: 1.6;
+  }
+
+  .trip-highlights__list li::before {
+    content: '✓';
+    color: var(--color-primary);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* --- Trip Body (Markdown) --- */
+  .trip-body {
+    font-size: var(--text-base);
+    line-height: 1.8;
+    color: var(--color-text);
+  }
+
+  .trip-body h2 {
+    font-size: var(--text-2xl);
+    margin-top: var(--space-3xl);
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--color-border-light);
+  }
+
+  .trip-body h3 {
+    font-size: var(--text-xl);
+    margin-top: var(--space-2xl);
+    margin-bottom: var(--space-md);
+    color: var(--color-primary-dark);
+  }
+
+  .trip-body p {
+    margin-bottom: var(--space-md);
+    color: var(--color-text-light);
+  }
+
+  .trip-body strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .trip-body ul, .trip-body ol {
+    margin-bottom: var(--space-lg);
+    padding-left: var(--space-xl);
+  }
+
+  .trip-body li {
+    margin-bottom: var(--space-sm);
+    color: var(--color-text-light);
+  }
+
+  /* --- Sidebar --- */
+  .trip-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-xl));
+  }
+
+  .trip-sidebar__card {
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2xl);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--space-lg);
+  }
+
+  .trip-sidebar__card--cta {
+    text-align: center;
+    border: 2px solid var(--color-primary);
+    box-shadow: var(--shadow-md);
+  }
+
+  .trip-sidebar__title {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-md);
+  }
+
+  .trip-sidebar__price {
+    font-family: var(--font-heading);
+    font-size: var(--text-4xl);
+    font-weight: 900;
+    color: var(--color-primary);
+    margin-bottom: 0;
+  }
+
+  .trip-sidebar__per {
+    font-size: var(--text-sm);
+    color: var(--color-text-lighter);
+    margin-bottom: var(--space-xl);
+  }
+
+  .trip-sidebar__btn {
+    width: 100%;
+    margin-bottom: var(--space-md);
+  }
+
+  .trip-sidebar__note {
+    font-size: var(--text-xs);
+    color: var(--color-text-lighter);
+    margin-bottom: 0;
+  }
+
+  .trip-sidebar__title-sm {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .trip-sidebar__text {
+    font-size: var(--text-sm);
+    color: var(--color-text-light);
+    line-height: 1.7;
+    margin-bottom: var(--space-lg);
+  }
+
+  .trip-sidebar__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .trip-sidebar__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    font-size: var(--text-sm);
+    color: var(--color-text-light);
+    line-height: 1.5;
+  }
+
+  .trip-sidebar__list--included li::before {
+    content: '✓';
+    color: var(--color-primary);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .trip-sidebar__list--excluded li::before {
+    content: '✕';
+    color: var(--color-text-lighter);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* --- Back Link --- */
+  .trip-back {
+    margin-top: var(--space-3xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .trip-back__link {
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+    transition: gap var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .trip-back__link:hover {
+    gap: var(--space-sm);
+    color: var(--color-primary-dark);
+  }
+
+  /* --- Responsive --- */
+  @media (max-width: 1024px) {
+    .trip-layout {
+      grid-template-columns: 1fr 320px;
+      gap: var(--space-2xl);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .trip-hero { min-height: 400px; }
+    .trip-hero__title { font-size: var(--text-4xl); }
+
+    .trip-hero__meta {
+      gap: var(--space-lg);
+    }
+
+    .trip-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .trip-sidebar {
+      position: static;
+    }
+  }
+</style>

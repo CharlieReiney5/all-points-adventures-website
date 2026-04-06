@@ -1,17 +1,756 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import TripCard from '../components/TripCard.astro';
 
+// Import images
+import heroImage from '../assets/hero/kilimanjaro-sunrise.png';
+import safariImage from '../assets/trips/safari-serengeti.png';
+import summitImage from '../assets/trips/kilimanjaro-summit.png';
+import hikingImage from '../assets/trips/hiking-nc.png';
+
+// Featured trips data
+const featuredTrips = [
+  {
+    title: "Kilimanjaro Summit — Machame Route",
+    destination: "Tanzania",
+    duration: "7 days",
+    difficulty: "Challenging",
+    price: "From $3,200",
+    image: summitImage,
+    slug: "kilimanjaro-machame",
+    category: "kilimanjaro",
+    summary: "Conquer Africa's highest peak via the scenic Machame Route, traversing five distinct climate zones to reach Uhuru Peak at 19,341 ft."
+  },
+  {
+    title: "Serengeti Safari Experience",
+    destination: "Tanzania",
+    duration: "5 days",
+    difficulty: "Easy",
+    price: "From $2,400",
+    image: safariImage,
+    slug: "serengeti-safari",
+    category: "safari",
+    summary: "Witness the Great Migration and the Big Five on an expert-guided journey through the world's most iconic wildlife sanctuary."
+  },
+  {
+    title: "Blue Ridge Backpacking Weekend",
+    destination: "North Carolina",
+    duration: "3 days",
+    difficulty: "Moderate",
+    price: "From $350",
+    image: hikingImage,
+    slug: "blue-ridge-weekend",
+    category: "local",
+    summary: "Escape Charlotte for an unforgettable weekend on the trails of the Blue Ridge Mountains with stunning fall foliage and panoramic views."
+  }
+];
+
+// Value props
+const values = [
+  {
+    icon: "🧭",
+    title: "Expert Guides",
+    description: "Every expedition is led by certified, experienced guides who know the terrain, the culture, and how to keep you safe."
+  },
+  {
+    icon: "👥",
+    title: "Small Groups",
+    description: "We keep our groups small — typically 4 to 12 — so every adventure feels personal and every moment is yours."
+  },
+  {
+    icon: "🌍",
+    title: "Responsible Travel",
+    description: "We partner with local communities, support conservation efforts, and minimize our footprint on the places we love."
+  }
+];
+
+// Testimonials
+const testimonials = [
+  {
+    quote: "Standing on the summit of Kilimanjaro at sunrise was the most incredible moment of my life. All Point Adventures made it happen seamlessly.",
+    name: "Sarah M.",
+    trip: "Kilimanjaro Summit, 2025",
+    avatar: "SM"
+  },
+  {
+    quote: "The safari exceeded every expectation. Our guide knew exactly where to find the wildlife, and the camps were extraordinary.",
+    name: "James & Lisa T.",
+    trip: "Serengeti Safari, 2025",
+    avatar: "JL"
+  },
+  {
+    quote: "I never knew the Blue Ridge had trails this beautiful just a few hours from Charlotte. Already booked my next trip!",
+    name: "Marcus D.",
+    trip: "Blue Ridge Weekend, 2024",
+    avatar: "MD"
+  }
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Home">
+
+  <!-- ============================== -->
+  <!--            HERO                -->
+  <!-- ============================== -->
+  <section class="hero" id="hero">
+    <div class="hero__bg">
+      <Image
+        src={heroImage}
+        alt="Mount Kilimanjaro at sunrise"
+        width={1920}
+        height={1080}
+        class="hero__image"
+        loading="eager"
+      />
+      <div class="hero__gradient"></div>
+    </div>
+    <div class="container hero__content">
+      <span class="hero__eyebrow">Adventure Awaits</span>
+      <h1 class="hero__title">Explore the<br/>World's Greatest<br/>Peaks & Plains</h1>
+      <p class="hero__subtitle">
+        Expert-guided Kilimanjaro summits, Tanzania safaris, and mountain adventures — from the Serengeti to the Blue Ridge.
+      </p>
+      <div class="hero__actions">
+        <a href="/trips" class="btn btn--accent btn--lg" id="hero-cta-explore">Explore Trips</a>
+        <a href="/about" class="btn btn--secondary btn--lg" id="hero-cta-story">Our Story</a>
+      </div>
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <span class="hero__stat-number">200+</span>
+          <span class="hero__stat-label">Summits Reached</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-number">10+</span>
+          <span class="hero__stat-label">Tanzania Expeditions</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-number">12+</span>
+          <span class="hero__stat-label">Years Experience</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__scroll-hint" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ============================== -->
+  <!--       FEATURED TRIPS           -->
+  <!-- ============================== -->
+  <section class="section" id="featured-trips">
+    <div class="container">
+      <div class="section-header section-header--center reveal">
+        <span class="section-eyebrow">Featured Adventures</span>
+        <h2 class="section-title">Handpicked Expeditions</h2>
+        <p class="section-subtitle">
+          From the summit of Africa's highest peak to the wildlife-rich plains of the Serengeti
+          and the scenic trails of the Blue Ridge — find your next adventure.
+        </p>
+      </div>
+      <div class="trips-grid reveal">
+        {featuredTrips.map(trip => (
+          <TripCard {...trip} />
+        ))}
+      </div>
+      <div class="section-cta reveal">
+        <a href="/trips" class="btn btn--outline" id="cta-view-all-trips">View All Trips →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== -->
+  <!--       WHY CHOOSE US            -->
+  <!-- ============================== -->
+  <section class="section values-section" id="why-choose-us">
+    <div class="container">
+      <div class="section-header section-header--center reveal">
+        <span class="section-eyebrow">Why All Point</span>
+        <h2 class="section-title">Adventure Done Right</h2>
+        <p class="section-subtitle">
+          We believe every journey should be transformative, responsible, and unforgettable.
+        </p>
+      </div>
+      <div class="values-grid reveal">
+        {values.map(val => (
+          <div class="value-card">
+            <span class="value-card__icon">{val.icon}</span>
+            <h3 class="value-card__title">{val.title}</h3>
+            <p class="value-card__description">{val.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== -->
+  <!--       DESTINATIONS             -->
+  <!-- ============================== -->
+  <section class="section destinations-section" id="destinations">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Destinations</span>
+        <h2 class="section-title">Where We Go</h2>
+      </div>
+      <div class="destinations-grid reveal">
+        <a href="/trips?cat=kilimanjaro" class="destination-card destination-card--large" id="dest-tanzania">
+          <Image
+            src={heroImage}
+            alt="Tanzania — Kilimanjaro and Safari"
+            width={800}
+            height={500}
+            class="destination-card__image"
+          />
+          <div class="destination-card__overlay">
+            <span class="destination-card__label">Tanzania</span>
+            <span class="destination-card__count">Kilimanjaro • Safari • Culture</span>
+          </div>
+        </a>
+        <a href="/trips?cat=local" class="destination-card" id="dest-carolina">
+          <Image
+            src={hikingImage}
+            alt="North Carolina — Blue Ridge Mountains"
+            width={600}
+            height={400}
+            class="destination-card__image"
+          />
+          <div class="destination-card__overlay">
+            <span class="destination-card__label">North Carolina</span>
+            <span class="destination-card__count">Blue Ridge • Pisgah • Linville</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== -->
+  <!--       TESTIMONIALS             -->
+  <!-- ============================== -->
+  <section class="section testimonials-section" id="testimonials">
+    <div class="container">
+      <div class="section-header section-header--center reveal">
+        <span class="section-eyebrow">Travelers' Stories</span>
+        <h2 class="section-title">What Our Adventurers Say</h2>
+      </div>
+      <div class="testimonials-grid reveal">
+        {testimonials.map(t => (
+          <div class="testimonial-card">
+            <div class="testimonial-card__quote">
+              <svg class="testimonial-card__quote-icon" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                <path d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179z"/>
+              </svg>
+              <p>{t.quote}</p>
+            </div>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar">{t.avatar}</div>
+              <div>
+                <div class="testimonial-card__name">{t.name}</div>
+                <div class="testimonial-card__trip">{t.trip}</div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== -->
+  <!--       CTA BANNER               -->
+  <!-- ============================== -->
+  <section class="cta-banner" id="cta-banner">
+    <div class="container cta-banner__inner">
+      <div class="cta-banner__content reveal">
+        <h2 class="cta-banner__title">Ready for Your<br/>Next Adventure?</h2>
+        <p class="cta-banner__text">
+          Whether it's standing on the roof of Africa or exploring trails right here in the Carolinas — your journey starts with a conversation.
+        </p>
+        <div class="cta-banner__actions">
+          <a href="/contact" class="btn btn--accent btn--lg" id="cta-banner-contact">Let's Talk</a>
+          <a href="/trips" class="btn btn--secondary btn--lg" id="cta-banner-trips">Browse Trips</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  /* ===========================
+     HERO SECTION
+     =========================== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+
+  .hero__gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(26, 29, 35, 0.75) 0%,
+      rgba(26, 29, 35, 0.4) 50%,
+      rgba(26, 29, 35, 0.3) 100%
+    );
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    padding-top: calc(var(--header-height) + var(--space-4xl));
+    padding-bottom: var(--space-4xl);
+  }
+
+  .hero__eyebrow {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-accent-light);
+    margin-bottom: var(--space-lg);
+    opacity: 0;
+    animation: fadeInUp 0.8s ease 0.3s forwards;
+  }
+
+  .hero__title {
+    font-size: var(--text-7xl);
+    font-weight: 900;
+    color: var(--color-white);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-xl);
+    max-width: 800px;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease 0.5s forwards;
+  }
+
+  .hero__subtitle {
+    font-size: var(--text-xl);
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: var(--space-2xl);
+    opacity: 0;
+    animation: fadeInUp 0.8s ease 0.7s forwards;
+  }
+
+  .hero__actions {
+    display: flex;
+    gap: var(--space-md);
+    margin-bottom: var(--space-4xl);
+    opacity: 0;
+    animation: fadeInUp 0.8s ease 0.9s forwards;
+  }
+
+  .hero__stats {
+    display: inline-flex;
+    gap: var(--space-3xl);
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-secondary-dark) 100%);
+    padding: var(--space-xl) var(--space-3xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    opacity: 0;
+    animation: fadeInUp 0.8s ease 1.1s forwards;
+    /* Optional edge highlighting */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .hero__stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__stat-number {
+    font-family: var(--font-heading);
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    color: var(--color-white);
+  }
+
+  .hero__stat-label {
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 2px;
+  }
+
+  .hero__scroll-hint {
+    position: absolute;
+    bottom: var(--space-2xl);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    color: rgba(255, 255, 255, 0.4);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease 1.3s forwards;
+  }
+
+  .hero__scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* ===========================
+     FEATURED TRIPS
+     =========================== */
+  .trips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .section-cta {
+    text-align: center;
+  }
+
+  /* ===========================
+     VALUES / WHY CHOOSE US
+     =========================== */
+  .values-section {
+    background: var(--color-bg-warm);
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2xl);
+  }
+
+  .value-card {
+    text-align: center;
+    padding: var(--space-2xl) var(--space-xl);
+  }
+
+  .value-card__icon {
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: var(--space-lg);
+  }
+
+  .value-card__title {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-md);
+    color: var(--color-charcoal);
+  }
+
+  .value-card__description {
+    font-size: var(--text-base);
+    color: var(--color-text-light);
+    line-height: 1.7;
+    margin-bottom: 0;
+  }
+
+  /* ===========================
+     DESTINATIONS
+     =========================== */
+  .destinations-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: var(--space-xl);
+  }
+
+  .destination-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: block;
+    text-decoration: none;
+    aspect-ratio: 16 / 10;
+    transition: all var(--transition-base);
+  }
+
+  .destination-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .destination-card:hover .destination-card__image {
+    transform: scale(1.05);
+  }
+
+  .destination-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+  }
+
+  .destination-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--overlay-gradient);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--space-2xl);
+  }
+
+  .destination-card__label {
+    font-family: var(--font-heading);
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    color: var(--color-white);
+    margin-bottom: var(--space-xs);
+  }
+
+  .destination-card__count {
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.02em;
+  }
+
+  /* ===========================
+     TESTIMONIALS
+     =========================== */
+  .testimonials-section {
+    background: var(--color-bg-warm);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .testimonial-card {
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2xl);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all var(--transition-base);
+  }
+
+  .testimonial-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+  }
+
+  .testimonial-card__quote {
+    margin-bottom: var(--space-xl);
+  }
+
+  .testimonial-card__quote-icon {
+    color: var(--color-primary-subtle);
+    width: 32px;
+    height: 32px;
+    margin-bottom: var(--space-md);
+    color: var(--color-primary);
+    opacity: 0.3;
+  }
+
+  .testimonial-card__quote p {
+    font-size: var(--text-base);
+    line-height: 1.7;
+    color: var(--color-text);
+    font-style: italic;
+    margin-bottom: 0;
+  }
+
+  .testimonial-card__author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .testimonial-card__avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-primary-subtle);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    flex-shrink: 0;
+  }
+
+  .testimonial-card__name {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: var(--color-charcoal);
+  }
+
+  .testimonial-card__trip {
+    font-size: var(--text-xs);
+    color: var(--color-text-lighter);
+    margin-top: 2px;
+  }
+
+  /* ===========================
+     CTA BANNER
+     =========================== */
+  .cta-banner {
+    background: var(--color-primary-dark);
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-secondary-dark) 100%);
+    padding: var(--space-5xl) 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: rgba(212, 168, 67, 0.08);
+  }
+
+  .cta-banner__inner {
+    text-align: center;
+  }
+
+  .cta-banner__title {
+    font-size: var(--text-5xl);
+    font-weight: 900;
+    color: var(--color-white);
+    margin-bottom: var(--space-lg);
+    letter-spacing: -0.02em;
+  }
+
+  .cta-banner__text {
+    font-size: var(--text-lg);
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 600px;
+    margin: 0 auto var(--space-2xl);
+    line-height: 1.7;
+  }
+
+  .cta-banner__actions {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+  }
+
+  /* ===========================
+     RESPONSIVE
+     =========================== */
+  @media (max-width: 1024px) {
+    .hero__title {
+      font-size: var(--text-5xl);
+    }
+
+    .trips-grid,
+    .testimonials-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .values-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-lg);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero__title {
+      font-size: var(--text-4xl);
+    }
+
+    .hero__subtitle {
+      font-size: var(--text-lg);
+    }
+
+    .hero__stats {
+      gap: var(--space-xl);
+    }
+
+    .hero__stat-number {
+      font-size: var(--text-2xl);
+    }
+
+    .hero__actions {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .trips-grid,
+    .values-grid,
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .destinations-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .destination-card {
+      aspect-ratio: 16 / 9;
+    }
+
+    .cta-banner__title {
+      font-size: var(--text-3xl);
+    }
+
+    .cta-banner__actions {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero__scroll-hint {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero__title {
+      font-size: var(--text-3xl);
+    }
+
+    .hero__stats {
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+  }
+</style>

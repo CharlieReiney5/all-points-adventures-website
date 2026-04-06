@@ -1,43 +1,65 @@
-# Astro Starter Kit: Minimal
+# All Point Adventures
 
-```sh
-npm create astro@latest -- --template minimal
+> Expert-guided Kilimanjaro summits, Tanzania safaris, and local backpacking adventures from Charlotte, NC.
+
+[![Astro](https://img.shields.io/badge/Astro-6.1-blueviolet?logo=astro)](https://astro.build)
+[![License](https://img.shields.io/badge/License-Private-lightgrey)]()
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | [Astro 6](https://astro.build) (Static Site Generation) |
+| Language | TypeScript / JavaScript |
+| Styling | Vanilla CSS (custom design system) |
+| Content | Markdown via [Astro Content Collections](https://docs.astro.build/en/guides/content-collections/) |
+| Package Manager | [pnpm](https://pnpm.io) |
+
+## Quick Start
+
+```bash
+# Install dependencies
+pnpm install
+
+# Start development server (http://localhost:4321)
+pnpm dev
+
+# Build for production
+pnpm build
+
+# Preview production build
+pnpm preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Project Structure
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```
+src/
+├── assets/           # Images (auto-optimized by Astro)
+├── components/       # Reusable UI components
+├── content/trips/    # Trip listings as Markdown files
+├── layouts/          # Base page layout (header, footer)
+├── pages/            # Route-based pages
+│   ├── index.astro       → /
+│   ├── about.astro       → /about
+│   ├── gallery.astro     → /gallery
+│   ├── contact.astro     → /contact
+│   └── trips/
+│       ├── index.astro   → /trips
+│       └── [slug].astro  → /trips/:slug
+└── styles/           # Global design tokens & CSS
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Content Management
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Trips are managed as Markdown files in `src/content/trips/`. Adding a new `.md` file automatically generates a trip card and detail page — no code changes required.
 
-Any static assets, like images, can be placed in the `public/` directory.
+See **[READMEFORDUMMIES.md](./READMEFORDUMMIES.md)** for a complete beginner-friendly guide to editing content, managing images, and publishing the site.
 
-## 🧞 Commands
+## Team
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- **Jeremy Early** — Founder & Lead Guide
+- **Charlie Reiney** — Assistant Guide & CTO
+- **Ernest Philemon Mmbaga** — Tanzania In-Country Coordinator

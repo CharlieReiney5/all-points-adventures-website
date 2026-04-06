@@ -1,0 +1,312 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import TripCard from '../../components/TripCard.astro';
+
+import heroImage from '../../assets/hero/kilimanjaro-sunrise.png';
+
+const allTrips = await getCollection('trips');
+
+const categories = [
+  { id: 'all', label: 'All Adventures', emoji: '🌍' },
+  { id: 'kilimanjaro', label: 'Kilimanjaro', emoji: '🏔️' },
+  { id: 'safari', label: 'Safari', emoji: '🦁' },
+  { id: 'local', label: 'Local NC', emoji: '🌲' },
+];
+---
+
+<BaseLayout title="Trips" description="Browse all adventure trips — Kilimanjaro summits, Tanzania safaris, and local North Carolina backpacking adventures.">
+
+  <!-- Page Hero -->
+  <section class="page-hero" id="trips-hero">
+    <div class="page-hero__bg">
+      <Image src={heroImage} alt="Kilimanjaro at sunrise" width={1920} height={600} class="page-hero__image" loading="eager" />
+      <div class="page-hero__overlay"></div>
+    </div>
+    <div class="container page-hero__content">
+      <span class="hero__eyebrow">Our Adventures</span>
+      <h1 class="page-hero__title">Find Your Next Trip</h1>
+      <p class="page-hero__subtitle">From summit climbs to safari drives to weekend getaways — every adventure is guided by experts who live for the outdoors.</p>
+    </div>
+  </section>
+
+  <!-- Trips Listing -->
+  <section class="section" id="trips-listing">
+    <div class="container">
+      <!-- Category Filters -->
+      <div class="trip-filters reveal" id="trip-filters">
+        {categories.map(cat => (
+          <button
+            class={`trip-filter ${cat.id === 'all' ? 'trip-filter--active' : ''}`}
+            data-filter={cat.id}
+          >
+            <span class="trip-filter__emoji">{cat.emoji}</span>
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="trips-stats reveal">
+        <span class="trips-stats__count" id="trips-count">{allTrips.length} adventures available</span>
+      </div>
+
+      <!-- Trip Cards Grid -->
+      <div class="trips-grid reveal" id="trips-grid">
+        {allTrips.map(trip => (
+          <div class="trip-grid-item" data-category={trip.data.category}>
+            <TripCard
+              title={trip.data.title}
+              destination={trip.data.destination}
+              duration={trip.data.duration}
+              difficulty={trip.data.difficulty}
+              price={trip.data.price}
+              image={trip.data.heroImage}
+              slug={trip.id}
+              category={trip.data.category}
+              summary={trip.data.summary}
+            />
+          </div>
+        ))}
+      </div>
+
+      <!-- No Results -->
+      <div class="trips-empty" id="trips-empty" style="display: none;">
+        <p>No trips found in this category. <a href="/contact">Contact us</a> to plan a custom adventure!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="trips-cta" id="trips-cta">
+    <div class="container">
+      <div class="trips-cta__inner reveal">
+        <div class="trips-cta__text">
+          <h2>Don't See What You're Looking For?</h2>
+          <p>We build custom expeditions too. Tell us your dream adventure and we'll make it happen.</p>
+        </div>
+        <a href="/contact" class="btn btn--accent btn--lg" id="trips-cta-contact">Plan a Custom Trip</a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  /* --- Page Hero --- */
+  .page-hero {
+    position: relative;
+    min-height: 380px;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: var(--space-3xl);
+  }
+
+  .page-hero__bg { position: absolute; inset: 0; }
+
+  .page-hero__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+
+  .page-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(26,29,35,0.3), rgba(26,29,35,0.7));
+  }
+
+  .page-hero__content {
+    position: relative;
+    z-index: 1;
+    padding-top: calc(var(--header-height) + var(--space-3xl));
+  }
+
+  .hero__eyebrow {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-accent-light);
+    margin-bottom: var(--space-md);
+  }
+
+  .page-hero__title {
+    font-size: var(--text-6xl);
+    font-weight: 900;
+    color: var(--color-white);
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-md);
+  }
+
+  .page-hero__subtitle {
+    font-size: var(--text-xl);
+    color: rgba(255,255,255,0.8);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 0;
+  }
+
+  /* --- Filters --- */
+  .trip-filters {
+    display: flex;
+    gap: var(--space-sm);
+    justify-content: center;
+    margin-bottom: var(--space-xl);
+    flex-wrap: wrap;
+  }
+
+  .trip-filter {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 0.7rem 1.5rem;
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-white);
+    color: var(--color-text-light);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .trip-filter:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .trip-filter--active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .trip-filter__emoji {
+    font-size: var(--text-base);
+  }
+
+  /* --- Stats --- */
+  .trips-stats {
+    text-align: center;
+    margin-bottom: var(--space-2xl);
+  }
+
+  .trips-stats__count {
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    color: var(--color-text-lighter);
+    font-weight: 500;
+  }
+
+  /* --- Grid --- */
+  .trips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .trip-grid-item {
+    transition: opacity var(--transition-base), transform var(--transition-base);
+  }
+
+  .trip-grid-item.hidden {
+    display: none;
+  }
+
+  /* --- Empty State --- */
+  .trips-empty {
+    text-align: center;
+    padding: var(--space-4xl) 0;
+    color: var(--color-text-light);
+    font-size: var(--text-lg);
+  }
+
+  /* --- CTA --- */
+  .trips-cta {
+    padding: var(--space-3xl) 0 var(--space-5xl);
+  }
+
+  .trips-cta__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2xl) var(--space-3xl);
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-secondary-dark) 100%);
+    border-radius: var(--radius-xl);
+    border: none;
+  }
+
+  .trips-cta__inner h2 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-sm);
+    color: var(--color-white);
+  }
+
+  .trips-cta__inner p {
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 0;
+  }
+
+  /* --- Responsive --- */
+  @media (max-width: 1024px) {
+    .trips-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    .page-hero__title { font-size: var(--text-4xl); }
+    .trips-grid { grid-template-columns: 1fr; }
+
+    .trips-cta__inner {
+      flex-direction: column;
+      text-align: center;
+      gap: var(--space-xl);
+      padding: var(--space-2xl);
+    }
+  }
+</style>
+
+<script>
+  const filters = document.querySelectorAll('.trip-filter');
+  const items = document.querySelectorAll('.trip-grid-item');
+  const countEl = document.getElementById('trips-count');
+  const emptyEl = document.getElementById('trips-empty');
+
+  filters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter');
+
+      filters.forEach(f => f.classList.remove('trip-filter--active'));
+      btn.classList.add('trip-filter--active');
+
+      let visibleCount = 0;
+      items.forEach(item => {
+        const category = item.getAttribute('data-category');
+        if (filter === 'all' || category === filter) {
+          item.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      if (countEl) countEl.textContent = `${visibleCount} adventure${visibleCount !== 1 ? 's' : ''} available`;
+      if (emptyEl) emptyEl.style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+  });
+
+  // Handle URL params for category filtering
+  const urlParams = new URLSearchParams(window.location.search);
+  const catParam = urlParams.get('cat');
+  if (catParam) {
+    const matchingFilter = document.querySelector(`[data-filter="${catParam}"]`);
+    if (matchingFilter) {
+      (matchingFilter as HTMLButtonElement).click();
+    }
+  }
+</script>

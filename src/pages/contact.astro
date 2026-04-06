@@ -1,0 +1,405 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+
+import heroImage from '../assets/hero/kilimanjaro-sunrise.png';
+---
+
+<BaseLayout title="Contact" description="Get in touch with All Point Adventures. Plan your Kilimanjaro summit, Tanzania safari, or local hiking trip.">
+
+  <!-- Page Hero -->
+  <section class="page-hero" id="contact-hero">
+    <div class="page-hero__bg">
+      <Image src={heroImage} alt="Mountain landscape" width={1920} height={600} class="page-hero__image" loading="eager" />
+      <div class="page-hero__overlay"></div>
+    </div>
+    <div class="container page-hero__content">
+      <span class="hero__eyebrow">Get in Touch</span>
+      <h1 class="page-hero__title">Start Your Journey</h1>
+      <p class="page-hero__subtitle">Ready to plan your next adventure? Drop us a line and we'll help you find the perfect trip.</p>
+    </div>
+  </section>
+
+  <!-- Contact Content -->
+  <section class="section" id="contact-form-section">
+    <div class="container">
+      <div class="contact-grid reveal">
+
+        <!-- Form -->
+        <div class="contact-form-wrapper">
+          <h2 class="contact-form__title">Send Us a Message</h2>
+          <p class="contact-form__intro">Tell us about the adventure you're dreaming of. We'll get back to you within 24 hours.</p>
+
+          <form class="contact-form" id="contact-form" action="https://formspree.io/f/placeholder" method="POST">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="first-name" class="form-label">First Name</label>
+                <input type="text" id="first-name" name="firstName" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label for="last-name" class="form-label">Last Name</label>
+                <input type="text" id="last-name" name="lastName" class="form-input" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" id="email" name="email" class="form-input" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone" class="form-label">Phone <span class="form-optional">(optional)</span></label>
+              <input type="tel" id="phone" name="phone" class="form-input" />
+            </div>
+
+            <div class="form-group">
+              <label for="trip-interest" class="form-label">I'm Interested In</label>
+              <select id="trip-interest" name="tripInterest" class="form-input form-select">
+                <option value="">Select a trip type...</option>
+                <option value="kilimanjaro">Kilimanjaro Summit</option>
+                <option value="safari">Tanzania Safari</option>
+                <option value="local">Local NC Trips</option>
+                <option value="custom">Custom / Not Sure Yet</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="group-size" class="form-label">Group Size <span class="form-optional">(optional)</span></label>
+              <select id="group-size" name="groupSize" class="form-input form-select">
+                <option value="">Select...</option>
+                <option value="solo">Solo</option>
+                <option value="2">2 people</option>
+                <option value="3-5">3–5 people</option>
+                <option value="6-10">6–10 people</option>
+                <option value="10+">10+ people</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message" class="form-label">Message</label>
+              <textarea id="message" name="message" class="form-input form-textarea" rows="5" placeholder="Tell us about your dream trip, preferred dates, fitness level, or any questions..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--lg form-submit" id="contact-submit">
+              Send Message
+            </button>
+          </form>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="contact-sidebar">
+          <div class="contact-info-card">
+            <h3 class="contact-info__title">Other Ways to Reach Us</h3>
+
+            <div class="contact-info__item">
+              <div class="contact-info__icon">📧</div>
+              <div>
+                <span class="contact-info__label">Email</span>
+                <a href="mailto:info@allpointadventures.com" class="contact-info__value">info@allpointadventures.com</a>
+              </div>
+            </div>
+
+            <div class="contact-info__item">
+              <div class="contact-info__icon">📞</div>
+              <div>
+                <span class="contact-info__label">Phone</span>
+                <a href="tel:+17045551234" class="contact-info__value">(704) 555-1234</a>
+              </div>
+            </div>
+
+            <div class="contact-info__item">
+              <div class="contact-info__icon">📍</div>
+              <div>
+                <span class="contact-info__label">Based In</span>
+                <span class="contact-info__value">Charlotte, North Carolina</span>
+              </div>
+            </div>
+
+            <div class="contact-info__item">
+              <div class="contact-info__icon">⏰</div>
+              <div>
+                <span class="contact-info__label">Response Time</span>
+                <span class="contact-info__value">Within 24 hours</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-info-card contact-info-card--highlight">
+            <h3 class="contact-info__title">Quick Answers</h3>
+            <div class="faq-mini">
+              <details class="faq-mini__item">
+                <summary>Do I need to be in great shape?</summary>
+                <p>It depends on the trip. Kilimanjaro requires good fitness but no technical climbing. Local NC trips range from easy to strenuous. We'll help match you to the right adventure.</p>
+              </details>
+              <details class="faq-mini__item">
+                <summary>What's included in the price?</summary>
+                <p>Our Tanzania trips include guides, porters, all meals, camping gear, park fees, and airport transfers. Local trips include guiding, route planning, and group gear.</p>
+              </details>
+              <details class="faq-mini__item">
+                <summary>Can I do a private trip?</summary>
+                <p>Absolutely! We offer custom private expeditions for families, corporate groups, and solo travelers. Just tell us your vision.</p>
+              </details>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  /* --- Page Hero --- */
+  .page-hero {
+    position: relative;
+    min-height: 380px;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: var(--space-3xl);
+  }
+
+  .page-hero__bg { position: absolute; inset: 0; }
+
+  .page-hero__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+
+  .page-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(26,29,35,0.3) 0%, rgba(26,29,35,0.7) 100%);
+  }
+
+  .page-hero__content {
+    position: relative;
+    z-index: 1;
+    padding-top: calc(var(--header-height) + var(--space-3xl));
+  }
+
+  .hero__eyebrow {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-accent-light);
+    margin-bottom: var(--space-md);
+  }
+
+  .page-hero__title {
+    font-size: var(--text-6xl);
+    font-weight: 900;
+    color: var(--color-white);
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-md);
+  }
+
+  .page-hero__subtitle {
+    font-size: var(--text-xl);
+    color: rgba(255,255,255,0.8);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 0;
+  }
+
+  /* --- Contact Grid --- */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: var(--space-3xl);
+    align-items: start;
+  }
+
+  /* --- Form --- */
+  .contact-form__title {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-sm);
+  }
+
+  .contact-form__intro {
+    color: var(--color-text-light);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+
+  .form-group {
+    margin-bottom: var(--space-lg);
+  }
+
+  .form-label {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-charcoal);
+    margin-bottom: var(--space-sm);
+  }
+
+  .form-optional {
+    font-weight: 400;
+    color: var(--color-text-lighter);
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: var(--color-text);
+    background: var(--color-white);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    appearance: none;
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-subtle);
+  }
+
+  .form-input::placeholder {
+    color: var(--color-text-lighter);
+  }
+
+  .form-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235A5F6B' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .form-submit {
+    width: 100%;
+  }
+
+  /* --- Sidebar --- */
+  .contact-info-card {
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2xl);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--space-xl);
+  }
+
+  .contact-info-card--highlight {
+    background: var(--color-primary-subtle);
+    border: 1px solid rgba(27, 115, 64, 0.15);
+  }
+
+  .contact-info__title {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-xl);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .contact-info-card--highlight .contact-info__title {
+    border-bottom-color: rgba(27, 115, 64, 0.15);
+  }
+
+  .contact-info__item {
+    display: flex;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+    align-items: flex-start;
+  }
+
+  .contact-info__item:last-child {
+    margin-bottom: 0;
+  }
+
+  .contact-info__icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .contact-info__label {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--color-text-lighter);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .contact-info__value {
+    font-size: var(--text-sm);
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  a.contact-info__value:hover {
+    color: var(--color-primary);
+  }
+
+  /* --- FAQ Mini --- */
+  .faq-mini__item {
+    border-bottom: 1px solid rgba(27, 115, 64, 0.12);
+    padding: var(--space-md) 0;
+  }
+
+  .faq-mini__item:last-child {
+    border-bottom: none;
+  }
+
+  .faq-mini__item summary {
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-charcoal);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .faq-mini__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-mini__item summary::after {
+    content: '+';
+    font-size: var(--text-lg);
+    color: var(--color-primary);
+    transition: transform var(--transition-fast);
+  }
+
+  .faq-mini__item[open] summary::after {
+    content: '−';
+  }
+
+  .faq-mini__item p {
+    font-size: var(--text-sm);
+    color: var(--color-text-light);
+    line-height: 1.7;
+    margin-top: var(--space-sm);
+    margin-bottom: 0;
+  }
+
+  /* --- Responsive --- */
+  @media (max-width: 768px) {
+    .page-hero__title { font-size: var(--text-4xl); }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
