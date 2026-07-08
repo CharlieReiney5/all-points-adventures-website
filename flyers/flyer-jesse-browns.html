@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Points Adventures — Presentation Flyer (Jesse Brown's)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Reset & Print ---------- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @page {
+      size: 8.5in 11in;
+      margin: 0;
+    }
+
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    /* ---------- Page ---------- */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #e8e8e4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .flyer {
+      width: 8.5in;
+      height: 11in;
+      background: #FAFAF7;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.18);
+    }
+
+    /* ---------- Hero Image Strip ---------- */
+    .hero-strip {
+      position: relative;
+      height: 3.4in;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .hero-strip .hero-img {
+      width: 50%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-strip .hero-img--mountain {
+      object-position: center 35%;
+    }
+
+    .hero-strip .hero-img--lion {
+      object-position: center 25%;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(39, 28, 107, 0.10) 0%,
+        rgba(39, 28, 107, 0.40) 55%,
+        rgba(26, 29, 35, 0.88) 100%
+      );
+    }
+
+    /* Thin separator between images */
+    .hero-strip::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 100%;
+      background: rgba(255,255,255,0.2);
+      z-index: 1;
+    }
+
+    /* ---------- Logo Title Lockup on Hero ---------- */
+    .hero-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      padding: 0 0.55in 0.32in;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-lockup img {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.45);
+      flex-shrink: 0;
+    }
+
+    .logo-title {
+      font-family: 'Outfit', sans-serif;
+      line-height: 1;
+    }
+
+    .logo-title .name {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+      display: block;
+    }
+
+    .logo-title .sub {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #F7C340;
+      display: block;
+      margin-top: 1px;
+    }
+
+    .hero-badge {
+      font-family: 'Outfit', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+      background: rgba(240, 165, 0, 0.85);
+      padding: 5px 16px;
+      border-radius: 30px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* ---------- Main Content ---------- */
+    .content {
+      padding: 0.38in 0.55in 0;
+    }
+
+    /* Event headline */
+    .event-headline {
+      text-align: center;
+      margin-bottom: 0.18in;
+    }
+
+    .event-headline .presenter {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #A0285E;
+      margin-bottom: 5px;
+    }
+
+    .event-headline h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: #1A1D23;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .event-headline h1 em {
+      font-style: normal;
+      color: #3B2A8A;
+    }
+
+    .event-headline .sub {
+      font-size: 13px;
+      color: #5A5F6B;
+      margin-top: 6px;
+      line-height: 1.55;
+    }
+
+    /* Divider */
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #3B2A8A, #A0285E, #F0A500);
+      border-radius: 2px;
+      margin: 0 auto 0.2in;
+    }
+
+    /* ---------- Event Details Bar ---------- */
+    .event-details {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 0.25in;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .detail-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #EEEBFA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .detail-text {
+      font-size: 12.5px;
+      line-height: 1.35;
+    }
+
+    .detail-text strong {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      color: #1A1D23;
+      font-size: 13.5px;
+    }
+
+    .detail-text span {
+      color: #5A5F6B;
+      font-size: 11.5px;
+    }
+
+    /* ---------- Trip Cards ---------- */
+    .trips-section {
+      margin-bottom: 0.22in;
+    }
+
+    .trips-section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #8A8F9A;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .trip-cards {
+      display: flex;
+      gap: 12px;
+    }
+
+    .trip-card {
+      flex: 1;
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px 14px;
+      border: 1px solid #E2E4E8;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .trip-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+
+    .trip-card:nth-child(1)::before { background: #3B2A8A; }
+    .trip-card:nth-child(2)::before { background: #A0285E; }
+    .trip-card:nth-child(3)::before { background: #F0A500; }
+
+    .trip-date {
+      font-family: 'Outfit', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #3B2A8A;
+      margin-bottom: 3px;
+    }
+
+    .trip-card:nth-child(2) .trip-date { color: #A0285E; }
+    .trip-card:nth-child(3) .trip-date { color: #C98000; }
+
+    .trip-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1A1D23;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .trip-location {
+      font-size: 11px;
+      color: #5A5F6B;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .trip-tag {
+      display: inline-block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-top: 6px;
+    }
+
+    .trip-card:nth-child(1) .trip-tag {
+      background: #EEEBFA;
+      color: #3B2A8A;
+    }
+
+    .trip-card:nth-child(2) .trip-tag {
+      background: #FAE8F0;
+      color: #A0285E;
+    }
+
+    .trip-card:nth-child(3) .trip-tag {
+      background: #FFF4D6;
+      color: #C98000;
+    }
+
+    /* ---------- Bottom Bar: QR + CTA ---------- */
+    .bottom-bar {
+      background: linear-gradient(135deg, #271C6B 0%, #3B2A8A 40%, #7A1C47 100%);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .bottom-cta {
+      flex: 1;
+    }
+
+    .bottom-cta h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .bottom-cta p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.5;
+    }
+
+    .bottom-cta .url {
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: #F7C340;
+      letter-spacing: 0.02em;
+      margin-top: 6px;
+      display: block;
+    }
+
+    .qr-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qr-block img {
+      width: 100px;
+      height: 100px;
+      border-radius: 8px;
+      border: 3px solid #fff;
+      background: #fff;
+      padding: 4px;
+    }
+
+    .qr-block span {
+      font-family: 'Outfit', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      text-align: center;
+      padding-top: 12px;
+    }
+
+    .footer p {
+      font-size: 10px;
+      color: #8A8F9A;
+    }
+
+    .footer a {
+      color: #3B2A8A;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<div class="flyer">
+
+  <!-- ===== HERO IMAGE STRIP ===== -->
+  <div class="hero-strip">
+    <img class="hero-img hero-img--mountain" src="../src/assets/trips/kilimanjaro-summit.png" alt="Kilimanjaro summit climb at sunrise">
+    <img class="hero-img hero-img--lion" src="../src/assets/gallery/lion-serengeti.png" alt="Lion resting in the Serengeti golden grass">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="logo-lockup">
+        <img src="../src/assets/logo.png" alt="All Points Adventures logo">
+        <div class="logo-title">
+          <span class="name">All Points</span>
+          <span class="sub">Adventures</span>
+        </div>
+      </div>
+      <div class="hero-badge">Free Event</div>
+    </div>
+  </div>
+
+  <!-- ===== CONTENT ===== -->
+  <div class="content">
+
+    <!-- Event Headline -->
+    <div class="event-headline">
+      <p class="presenter">Jeremy Early presents</p>
+      <h1>Step Back into Nature:<br><em>Three Upcoming Adventures</em></h1>
+      <p class="sub">Join us for an evening of inspiration as Jeremy shares details on<br>three exciting guided trips — from local NC peaks to East Africa.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Event Details -->
+    <div class="event-details">
+      <div class="detail-item">
+        <div class="detail-icon">📅</div>
+        <div class="detail-text">
+          <strong>Thursday, August 13</strong>
+          <span>2026</span>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-icon">🕡</div>
+        <div class="detail-text">
+          <strong>6:30 PM</strong>
+          <span>Doors open at 6:00</span>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-icon">📍</div>
+        <div class="detail-text">
+          <strong>Jesse Brown's Outdoors</strong>
+          <span>Charlotte, NC</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trip Cards -->
+    <div class="trips-section">
+      <p class="trips-section-title">Adventures on the Horizon</p>
+      <div class="trip-cards">
+        <div class="trip-card">
+          <p class="trip-date">Oct 3–4, 2026</p>
+          <p class="trip-name">Backpacking Grandfather Mountain State Park</p>
+          <p class="trip-location">📍 North Carolina</p>
+          <span class="trip-tag">Moderate · 2 Days</span>
+        </div>
+        <div class="trip-card">
+          <p class="trip-date">Nov 14–15, 2026</p>
+          <p class="trip-name">Backpacking Forney Creek — Great Smokies</p>
+          <p class="trip-location">📍 North Carolina</p>
+          <span class="trip-tag">Moderate · 2 Days</span>
+        </div>
+        <div class="trip-card">
+          <p class="trip-date">Jun 13–25, 2027</p>
+          <p class="trip-name">Serengeti Safari & Kilimanjaro Summit</p>
+          <p class="trip-location">📍 Tanzania, East Africa</p>
+          <span class="trip-tag">Challenging · 13 Days</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar with QR -->
+    <div class="bottom-bar">
+      <div class="bottom-cta">
+        <h3>Explore All Trips & Sign Up</h3>
+        <p>Scan the QR code or visit the link below to browse trip details, itineraries, and reserve your spot.</p>
+        <span class="url">allpointsadventures.netlify.app/trips</span>
+      </div>
+      <div class="qr-block">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fallpointsadventures.netlify.app%2Ftrips%2F&format=png&margin=8" alt="QR code — scan to view trips">
+        <span>Scan Me</span>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>Questions? <a href="mailto:jeremyearlytrailworks@gmail.com">jeremyearlytrailworks@gmail.com</a> · (704) 582-9501</p>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
