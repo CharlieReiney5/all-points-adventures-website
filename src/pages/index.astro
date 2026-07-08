@@ -2,49 +2,16 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import TripCard from '../components/TripCard.astro';
+import { getCollection } from 'astro:content';
 
 // Import images
 import heroImage from '../assets/hero/kilimanjaro-sunrise.png';
-import safariImage from '../assets/trips/safari-serengeti.png';
-import summitImage from '../assets/trips/kilimanjaro-summit.png';
 import hikingImage from '../assets/trips/hiking-nc.png';
+import jeremyZebraImage from '../assets/gallery/jeremy_zebra.jpg';
 
-// Featured trips data
-const featuredTrips = [
-  {
-    title: "Kilimanjaro Summit — Machame Route",
-    destination: "Tanzania",
-    duration: "7 days",
-    difficulty: "Challenging",
-    price: "From $3,200",
-    image: summitImage,
-    slug: "kilimanjaro-machame",
-    category: "kilimanjaro",
-    summary: "Conquer Africa's highest peak via the scenic Machame Route, traversing five distinct climate zones to reach Uhuru Peak at 19,341 ft."
-  },
-  {
-    title: "Serengeti Safari Experience",
-    destination: "Tanzania",
-    duration: "5 days",
-    difficulty: "Easy",
-    price: "From $2,400",
-    image: safariImage,
-    slug: "serengeti-safari",
-    category: "safari",
-    summary: "Witness the Great Migration and the Big Five on an expert-guided journey through the world's most iconic wildlife sanctuary."
-  },
-  {
-    title: "Blue Ridge Backpacking Weekend",
-    destination: "North Carolina",
-    duration: "3 days",
-    difficulty: "Moderate",
-    price: "From $350",
-    image: hikingImage,
-    slug: "blue-ridge-weekend",
-    category: "local",
-    summary: "Escape Charlotte for an unforgettable weekend on the trails of the Blue Ridge Mountains with stunning fall foliage and panoramic views."
-  }
-];
+// Featured trips — pulled from content collection
+const allTrips = await getCollection('trips');
+const featuredTrips = allTrips.filter(t => t.data.featured);
 
 // Value props
 const values = [
@@ -68,7 +35,7 @@ const values = [
 // Testimonials
 const testimonials = [
   {
-    quote: "Standing on the summit of Kilimanjaro at sunrise was the most incredible moment of my life. All Point Adventures made it happen seamlessly.",
+    quote: "Standing on the summit of Kilimanjaro at sunrise was the most incredible moment of my life. All Points Adventures made it happen seamlessly.",
     name: "Sarah M.",
     trip: "Kilimanjaro Summit, 2025",
     avatar: "SM"
@@ -151,7 +118,19 @@ const testimonials = [
       </div>
       <div class="trips-grid reveal">
         {featuredTrips.map(trip => (
-          <TripCard {...trip} />
+          <TripCard
+            title={trip.data.title}
+            destination={trip.data.destination}
+            duration={trip.data.duration}
+            difficulty={trip.data.difficulty}
+            price={trip.data.price}
+            image={trip.data.heroImage}
+            slug={trip.id}
+            category={trip.data.category}
+            summary={trip.data.summary}
+            dates={trip.data.dates}
+            imagePosition={trip.data.imagePosition}
+          />
         ))}
       </div>
       <div class="section-cta reveal">
@@ -166,7 +145,7 @@ const testimonials = [
   <section class="section values-section" id="why-choose-us">
     <div class="container">
       <div class="section-header section-header--center reveal">
-        <span class="section-eyebrow">Why All Point</span>
+        <span class="section-eyebrow">Why All Points</span>
         <h2 class="section-title">Adventure Done Right</h2>
         <p class="section-subtitle">
           We believe every journey should be transformative, responsible, and unforgettable.
@@ -196,7 +175,7 @@ const testimonials = [
       <div class="destinations-grid reveal">
         <a href="/trips?cat=kilimanjaro" class="destination-card destination-card--large" id="dest-tanzania">
           <Image
-            src={heroImage}
+            src={jeremyZebraImage}
             alt="Tanzania — Kilimanjaro and Safari"
             width={800}
             height={500}
@@ -217,7 +196,7 @@ const testimonials = [
           />
           <div class="destination-card__overlay">
             <span class="destination-card__label">North Carolina</span>
-            <span class="destination-card__count">Blue Ridge • Pisgah • Linville</span>
+            <span class="destination-card__count">Great Smoky Mountains • Grandfather Mountain</span>
           </div>
         </a>
       </div>
@@ -227,6 +206,7 @@ const testimonials = [
   <!-- ============================== -->
   <!--       TESTIMONIALS             -->
   <!-- ============================== -->
+  {/*
   <section class="section testimonials-section" id="testimonials">
     <div class="container">
       <div class="section-header section-header--center reveal">
@@ -254,6 +234,7 @@ const testimonials = [
       </div>
     </div>
   </section>
+  */}
 
   <!-- ============================== -->
   <!--       CTA BANNER               -->

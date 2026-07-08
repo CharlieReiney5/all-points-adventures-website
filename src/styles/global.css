@@ -1,6 +1,6 @@
 /* ============================================
-   ALL POINT ADVENTURES — Design System
-   Tanzanian flag-inspired palette, refined
+   ALL POINTS ADVENTURES — Design System
+   Logo sunset palette — indigo, magenta, amber
    ============================================ */
 
 /* --- Google Fonts --- */
@@ -8,22 +8,22 @@
 
 /* --- Design Tokens --- */
 :root {
-  /* Primary — Forest Green */
-  --color-primary: #1B7340;
-  --color-primary-light: #238C50;
-  --color-primary-dark: #145A32;
-  --color-primary-subtle: #E8F5EE;
+  /* Primary — Deep Indigo (logo circle/mountain shadow) */
+  --color-primary: #3B2A8A;
+  --color-primary-light: #4E3BAD;
+  --color-primary-dark: #271C6B;
+  --color-primary-subtle: #EEEBFA;
 
-  /* Secondary — Ocean Blue */
-  --color-secondary: #0F5FA3;
-  --color-secondary-light: #1A7BC9;
-  --color-secondary-dark: #0A4578;
-  --color-secondary-subtle: #E6F0FA;
+  /* Secondary — Magenta Sunset (logo sky top) */
+  --color-secondary: #A0285E;
+  --color-secondary-light: #C0386E;
+  --color-secondary-dark: #7A1C47;
+  --color-secondary-subtle: #FAE8F0;
 
-  /* Accent — Warm Gold */
-  --color-accent: #D4A843;
-  --color-accent-light: #E4C06A;
-  --color-accent-dark: #B8912E;
+  /* Accent — Warm Amber (logo sunset glow) */
+  --color-accent: #F0A500;
+  --color-accent-light: #F7C340;
+  --color-accent-dark: #C98000;
 
   /* Neutrals */
   --color-charcoal: #1A1D23;
@@ -89,7 +89,7 @@
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
   --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.1), 0 4px 8px rgba(0, 0, 0, 0.05);
   --shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.14), 0 8px 16px rgba(0, 0, 0, 0.06);
-  --shadow-glow: 0 0 24px rgba(27, 115, 64, 0.15);
+  --shadow-glow: 0 0 24px rgba(59, 42, 138, 0.2);
 
   /* Transitions */
   --transition-fast: 150ms ease;

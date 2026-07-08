@@ -10,8 +10,7 @@ const allTrips = await getCollection('trips');
 
 const categories = [
   { id: 'all', label: 'All Adventures', emoji: '🌍' },
-  { id: 'kilimanjaro', label: 'Kilimanjaro', emoji: '🏔️' },
-  { id: 'safari', label: 'Safari', emoji: '🦁' },
+  { id: 'kilimanjaro', label: 'Tanzania', emoji: '🏔️' },
   { id: 'local', label: 'Local NC', emoji: '🌲' },
 ];
 ---
@@ -66,6 +65,8 @@ const categories = [
               slug={trip.id}
               category={trip.data.category}
               summary={trip.data.summary}
+              dates={trip.data.dates}
+              imagePosition={trip.data.imagePosition}
             />
           </div>
         ))}

@@ -9,7 +9,7 @@ interface Props {
 
 const {
   title,
-  description = "All Point Adventures — Expert-guided mountain expeditions, Kilimanjaro summits, Tanzania safaris, and local backpacking adventures from Charlotte, NC."
+  description = "All Points Adventures — Expert-guided mountain expeditions, Kilimanjaro summits, Tanzania safaris, and local backpacking adventures from Charlotte, NC."
 } = Astro.props;
 ---
 
@@ -19,16 +19,16 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <title>{title} | All Point Adventures</title>
+    <link rel="icon" type="image/png" href="/favicon.png?v=3" />
+    <title>{title} | All Points Adventures</title>
   </head>
   <body>
     <header class="site-header" id="site-header">
       <div class="container header-inner">
         <a href="/" class="logo" id="logo">
-          <Image src={logoImage} alt="All Point Adventures logo" width={48} height={48} class="logo-badge" />
+          <Image src={logoImage} alt="All Points Adventures logo" width={48} height={48} class="logo-badge" />
           <span class="logo-text">
-            <span class="logo-name">All Point</span>
+            <span class="logo-name">All Points</span>
             <span class="logo-tagline">Adventures</span>
           </span>
         </a>
@@ -58,9 +58,9 @@ const {
         <div class="footer-grid">
           <div class="footer-brand">
             <a href="/" class="logo footer-logo">
-              <Image src={logoImage} alt="All Point Adventures logo" width={48} height={48} class="logo-badge" />
+              <Image src={logoImage} alt="All Points Adventures logo" width={48} height={48} class="logo-badge" />
               <span class="logo-text">
-                <span class="logo-name">All Point</span>
+                <span class="logo-name">All Points</span>
                 <span class="logo-tagline">Adventures</span>
               </span>
             </a>
@@ -86,15 +86,15 @@ const {
 
           <div class="footer-links">
             <h4 class="footer-heading">Connect</h4>
-            <a href="mailto:info@allpointadventures.com">Email Us</a>
-            <a href="tel:+17045551234">Call Us</a>
+            <a href="mailto:jeremyearlytrailworks@gmail.com">Email Us</a>
+            <a href="tel:7045829501">Call Us</a>
             <a href="#">Instagram</a>
             <a href="#">Facebook</a>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <p>&copy; {new Date().getFullYear()} All Point Adventures. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} All Points Adventures. All rights reserved.</p>
         </div>
       </div>
     </footer>
@@ -256,6 +256,7 @@ const {
 
   .nav-cta {
     margin-left: var(--space-sm);
+    color: var(--color-white);
   }
 
   .nav-cta::after {

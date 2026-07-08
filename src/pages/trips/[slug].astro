@@ -99,7 +99,22 @@ const categoryLabels: Record<string, string> = {
             <h3 class="trip-sidebar__title">Ready to Go?</h3>
             <p class="trip-sidebar__price">{trip.data.price}</p>
             <p class="trip-sidebar__per">per person</p>
-            <a href="/contact" class="btn btn--primary btn--lg trip-sidebar__btn" id="trip-book-cta">Inquire Now</a>
+            <form class="mini-form" action="https://formsubmit.co/jeremyearlytrailworks@gmail.com" method="POST">
+              <input type="hidden" name="_subject" value={`New Inquiry for ${trip.data.title}`} />
+              <input type="hidden" name="trip" value={trip.data.title} />
+              
+              <div class="mini-form-group">
+                <input type="text" name="name" class="mini-form-input" placeholder="Your Name" required />
+              </div>
+              <div class="mini-form-group">
+                <input type="email" name="email" class="mini-form-input" placeholder="Email Address" required />
+              </div>
+              <div class="mini-form-group">
+                <textarea name="message" class="mini-form-input" rows="2" placeholder="Questions or preferred dates?"></textarea>
+              </div>
+              
+              <button type="submit" class="btn btn--primary btn--lg trip-sidebar__btn">Send Inquiry</button>
+            </form>
             <p class="trip-sidebar__note">No commitment — just tell us your dates and we'll plan it out.</p>
           </div>
 
@@ -455,5 +470,44 @@ const categoryLabels: Record<string, string> = {
     .trip-sidebar {
       position: static;
     }
+  }
+
+  /* --- Mini Form --- */
+  .mini-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+    margin-top: var(--space-lg);
+  }
+  
+  .mini-form-group {
+    width: 100%;
+  }
+  
+  .mini-form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: inherit;
+    font-size: var(--text-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    transition: all var(--transition-fast);
+  }
+  
+  .mini-form-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(27,115,64,0.1);
+  }
+  
+  .mini-form-input::placeholder {
+    color: var(--color-text-lighter);
+  }
+  
+  textarea.mini-form-input {
+    resize: vertical;
+    min-height: 80px;
   }
 </style>

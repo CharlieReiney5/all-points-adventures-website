@@ -11,9 +11,11 @@ interface Props {
   slug: string;
   category: string;
   summary: string;
+  dates?: string;
+  imagePosition?: string;
 }
 
-const { title, destination, duration, difficulty, price, image, slug, category, summary } = Astro.props;
+const { title, destination, duration, difficulty, price, image, slug, category, summary, dates, imagePosition = 'center' } = Astro.props;
 
 const difficultyColors: Record<string, string> = {
   'Easy': 'tag',
@@ -30,6 +32,7 @@ const difficultyColors: Record<string, string> = {
       width={600}
       height={400}
       class="trip-card__image"
+      style={`object-position: ${imagePosition};`}
     />
     <div class="trip-card__overlay">
       <span class={difficultyColors[difficulty] || 'tag'}>{difficulty}</span>
@@ -40,6 +43,7 @@ const difficultyColors: Record<string, string> = {
       <span class="trip-card__destination">{destination}</span>
       <span class="trip-card__duration">{duration}</span>
     </div>
+    {dates && <div class="trip-card__dates">📅 {dates}</div>}
     <h3 class="trip-card__title">{title}</h3>
     <p class="trip-card__summary">{summary}</p>
     <div class="trip-card__footer">
@@ -111,6 +115,13 @@ const difficultyColors: Record<string, string> = {
   .trip-card__destination {
     font-weight: 600;
     color: var(--color-primary);
+  }
+
+  .trip-card__dates {
+    font-size: var(--text-sm);
+    color: var(--color-text-light);
+    margin-bottom: var(--space-sm);
+    font-weight: 500;
   }
 
   .trip-card__duration::before {

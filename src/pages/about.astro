@@ -5,6 +5,8 @@ import { Image } from "astro:assets";
 import teamImage from "../assets/hero/team-guides.png";
 import campsiteImage from "../assets/gallery/campsite-twilight.png";
 import heroImage from "../assets/hero/kilimanjaro-sunrise.png";
+import jeremyCheetahImage from "../assets/gallery/jeremy_cheetah.jpg";
+import jeremyZebraImage from "../assets/gallery/jeremy_zebra.jpg";
 
 const milestones = [
   {
@@ -49,7 +51,7 @@ const team = [
   {
     name: "Charlie Reiney",
     role: "Assistant Guide & CTO",
-    bio: "Part trail guide, part tech lead. Charlie keeps our adventures running smoothly on the mountain and behind the scenes — building the systems that power All Point.",
+    bio: "Part trail guide, part tech lead. Charlie keeps our adventures running smoothly on the mountain and behind the scenes — building the systems that power All Points.",
     initials: "CR",
   },
   {
@@ -63,7 +65,7 @@ const team = [
 
 <BaseLayout
   title="About"
-  description="Learn about All Point Adventures — our story, mission, team, and commitment to responsible adventure travel."
+  description="Learn about All Points Adventures — our story, mission, team, and commitment to responsible adventure travel."
 >
   <!-- Page Hero -->
   <section class="page-hero" id="about-hero">
@@ -96,7 +98,7 @@ const team = [
           <span class="section-eyebrow">Who We Are</span>
           <h2 class="section-title">More Than a Travel Company</h2>
           <p>
-            All Point Adventures was founded by <strong>Jeremy Early</strong> on a
+            All Points Adventures was founded by <strong>Jeremy Early</strong> on a
             simple belief: the best adventures transform you. Not just the landscapes
             you see, but the people you meet, the limits you push past, and the stories
             you carry home.
@@ -178,9 +180,14 @@ const team = [
           </div>
         </div>
         <div class="about-split__image">
-          <div class="founder-avatar-large">
-            <span>JE</span>
-          </div>
+          <Image
+            src={jeremyCheetahImage}
+            alt="Jeremy Early on safari with a cheetah in Tanzania"
+            width={600}
+            height={750}
+            class="about-rounded-image"
+            style="object-position: center top;"
+          />
         </div>
       </div>
     </div>
@@ -227,6 +234,7 @@ const team = [
   </section>
 
   <!-- Timeline -->
+  {/*
   <section class="section timeline-section" id="our-journey">
     <div class="container">
       <div class="section-header section-header--center reveal">
@@ -252,13 +260,14 @@ const team = [
       </div>
     </div>
   </section>
+  */}
 
   <!-- Team -->
   <section class="section" id="our-team">
     <div class="container">
       <div class="section-header section-header--center reveal">
         <span class="section-eyebrow">The Team</span>
-        <h2 class="section-title">The All Point Team</h2>
+        <h2 class="section-title">The All Points Team</h2>
         <p class="section-subtitle">
           Led by Jeremy and supported by experienced local partners in Tanzania,
           our team brings deep knowledge and genuine passion to every adventure.
