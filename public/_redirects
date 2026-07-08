@@ -1,0 +1,2 @@
+# Redirect from Netlify subdomain to custom domain (uncomment when DNS is verified and live)
+# https://allpointsadventures.netlify.app/*  https://www.allpoints-adv.com/:splat  301!

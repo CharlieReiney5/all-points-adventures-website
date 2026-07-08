@@ -4,8 +4,8 @@ category: local
 destination: "North Carolina"
 duration: "2 days"
 difficulty: "Moderate"
-price: "Contact for pricing"
-groupSize: "4–10"
+price: "$150"
+groupSize: "4–12"
 heroImage: "../../assets/trips/grandfather-mountain.jpg"
 featured: true
 dates: "October 3–4, 2026"
@@ -14,17 +14,17 @@ highlights:
   - "Hike the iconic ridge trail with panoramic Blue Ridge views"
   - "Camp under the stars at a backcountry site"
   - "Expert-guided route through one of NC's most dramatic landscapes"
-  - "Small group experience — 4 to 10 adventurers"
+  - "Small group experience — 4 to 12 adventurers"
   - "All navigation and safety equipment provided"
 includes:
   - "Professional guide"
+  - "Food"
+  - "State park permit fees"
   - "Route planning and navigation"
   - "Safety and first aid equipment"
   - "Trip briefing and gear checklist"
 excludes:
-  - "Personal backpacking gear and clothing"
-  - "Food and water (gear list provided)"
-  - "State park permit fees"
+  - "Personal backpacking gear and clothing (available to rent)"
   - "Transportation to trailhead"
 ---
 
@@ -34,14 +34,18 @@ Grandfather Mountain State Park is home to some of the most spectacular and chal
 
 With experienced guides leading the way, this is an ideal trip for adventurers who want to push beyond day hiking and experience what it's like to truly spend a night in the backcountry.
 
+## Meeting Location
+
+We will meet at the **Boone Fork Parking Lot**, mile 299.9, on the Blue Ridge Parkway (Tanawha Trail/Daniel Boone Scout Trail access).
+
 ## Itinerary
 
-### Day 1 — Into the Backcountry
-Meet at the trailhead, gear check, and hit the trail. We'll climb through changing forest zones as the elevation rises, stopping at viewpoints along the ridge before reaching our campsite in the late afternoon. Camp dinner, star gazing, and a full backcountry night.
+### Day 1 — Grandfather Ridge & MacRae Peak
+Meet at the trailhead, perform a gear check, and head into the backcountry. We will backpack to the **Alpine Meadows** campsite along Grandfather Ridge, set up camp, and then embark on a strenuous day hike to the spectacular **MacRae Peak** and the famous **Swinging Bridge**. Return to camp for dinner and a night under the stars.
 
-### Day 2 — Summit & Descent
-An early start for the best morning light on the ridge. We'll push to the high points before descending back to the trailhead by early afternoon.
+### Day 2 — Hike Out
+Enjoy breakfast at camp before packing up. We will hike out, arriving back at the trailhead by mid-to-late morning.
 
 ## What to Expect
 
-This is a moderate trip — you should be comfortable hiking 6–8 miles over two days with a loaded pack. No prior backpacking experience is required, but good physical fitness is recommended. We'll send you a detailed gear list after booking.
+This is a strenuous backcountry experience. You should expect a **5-mile difficult/strenuous backpack** in and out of the campsite, plus a **4-mile strenuous hike** to MacRae Peak and the Swinging Bridge. Good physical fitness and proper preparation are recommended. We'll send you a detailed gear list after booking.

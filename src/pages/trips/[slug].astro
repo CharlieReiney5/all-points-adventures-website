@@ -91,6 +91,25 @@ const categoryLabels: Record<string, string> = {
           <div class="trip-body">
             <Content />
           </div>
+
+          {trip.data.gallery && trip.data.gallery.length > 0 && (
+            <div class="trip-gallery">
+              <h2>Trip Gallery</h2>
+              <div class="trip-gallery__grid">
+                {trip.data.gallery.map((img: any, index: number) => (
+                  <div class="trip-gallery__item">
+                    <Image
+                      src={img}
+                      alt={`Gallery image ${index + 1}`}
+                      width={600}
+                      height={400}
+                      class="trip-gallery__image"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         <!-- Sidebar -->
@@ -99,7 +118,7 @@ const categoryLabels: Record<string, string> = {
             <h3 class="trip-sidebar__title">Ready to Go?</h3>
             <p class="trip-sidebar__price">{trip.data.price}</p>
             <p class="trip-sidebar__per">per person</p>
-            <form class="mini-form" action="https://formsubmit.co/jeremyearlytrailworks@gmail.com" method="POST">
+            <form class="mini-form" action="https://formsubmit.co/jeremy@allpoints-adv.com" method="POST">
               <input type="hidden" name="_subject" value={`New Inquiry for ${trip.data.title}`} />
               <input type="hidden" name="trip" value={trip.data.title} />
               
@@ -113,9 +132,12 @@ const categoryLabels: Record<string, string> = {
                 <textarea name="message" class="mini-form-input" rows="2" placeholder="Questions or preferred dates?"></textarea>
               </div>
               
-              <button type="submit" class="btn btn--primary btn--lg trip-sidebar__btn">Send Inquiry</button>
+              <button type="submit" class="btn btn--outline btn--lg trip-sidebar__btn" style="width: 100%;">Send Inquiry</button>
             </form>
-            <p class="trip-sidebar__note">No commitment — just tell us your dates and we'll plan it out.</p>
+            <div style="margin-top: var(--space-md); border-top: 1px solid var(--color-border-light); padding-top: var(--space-md); width: 100%;">
+              <a href={`/book?trip=${trip.id}`} class="btn btn--primary btn--lg" style="display: block; text-align: center; width: 100%;">Book & Pay Online</a>
+            </div>
+            <p class="trip-sidebar__note" style="margin-top: var(--space-sm);">Secure payment via credit card or bank transfer.</p>
           </div>
 
           {trip.data.includes && (
@@ -328,6 +350,43 @@ const categoryLabels: Record<string, string> = {
   .trip-body li {
     margin-bottom: var(--space-sm);
     color: var(--color-text-light);
+  }
+
+  /* --- Mini Gallery --- */
+  .trip-gallery {
+    margin-top: var(--space-4xl);
+    padding-top: var(--space-2xl);
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .trip-gallery h2 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-xl);
+    color: var(--color-primary-dark);
+  }
+
+  .trip-gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--space-md);
+  }
+
+  .trip-gallery__item {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .trip-gallery__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+  }
+
+  .trip-gallery__item:hover .trip-gallery__image {
+    transform: scale(1.05);
   }
 
   /* --- Sidebar --- */

@@ -4,8 +4,8 @@ category: local
 destination: "North Carolina"
 duration: "2 days"
 difficulty: "Moderate"
-price: "Contact for pricing"
-groupSize: "4–10"
+price: "$150"
+groupSize: "4–12"
 heroImage: "../../assets/trips/forney-creek.jpg"
 featured: true
 dates: "November 14–15, 2026"
@@ -13,18 +13,20 @@ summary: "Follow the remote Forney Creek drainage deep into the Great Smoky Moun
 highlights:
   - "Deep backcountry experience in one of America's most visited parks"
   - "Remote trail with creek crossings and old-growth forest"
+  - "Premier fly fishing destination for wild mountain trout"
   - "Late autumn atmosphere — fewer crowds, dramatic light"
   - "Overnight at a designated backcountry campsite"
   - "Expert-guided navigation and safety"
 includes:
   - "Professional guide"
-  - "Backcountry permit"
+  - "Food"
+  - "Backcountry permit fees"
   - "Route planning and navigation"
   - "Safety and first aid equipment"
   - "Trip briefing and gear checklist"
 excludes:
-  - "Personal backpacking gear and clothing"
-  - "Food and water (gear list provided)"
+  - "Personal backpacking gear and clothing (available to rent)"
+  - "Overnight parking permit (required for personal vehicles, not included)"
   - "Transportation to trailhead"
 ---
 
@@ -32,7 +34,13 @@ excludes:
 
 Forney Creek is one of the quieter corners of Great Smoky Mountains National Park — a long, winding drainage that winds through old-growth hemlock and hardwood forest, crossing the creek multiple times before reaching deep backcountry campsites. In mid-November, the crowds are gone, the light is golden, and the forest floor is carpeted with fallen leaves.
 
+Forney Creek is also a great place for fly fishing. Its cold, clear waters are home to wild mountain trout, making it a premier destination for anglers seeking backcountry solitude.
+
 This is a two-day overnight adventure that rewards those willing to work for their solitude.
+
+## Meeting Location
+
+We will meet at the **Lakeshore Trail trailhead**. Please note that a parking permit is required for any personal vehicles left overnight (which is not included in the trip fee and must be purchased from the National Park Service).
 
 ## Itinerary
 

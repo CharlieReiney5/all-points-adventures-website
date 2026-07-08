@@ -16,6 +16,17 @@ import img6567 from "../assets/gallery/IMG_6567.JPG";
 import img6568 from "../assets/gallery/IMG_6568.JPG";
 import img6577 from "../assets/gallery/IMG_6577.JPG";
 
+// New & existing un-imported assets
+import barrafuWall2 from "../assets/gallery/barrafu_wall_2.jpg";
+import barrafuWallPorter from "../assets/gallery/barrafu_wall_porter.jpg";
+import hotAirBalloonSerengeti from "../assets/gallery/hot_air_balloon_sunrise_serengeti.jpg";
+import joshAndMe from "../assets/gallery/josh_and_me.jpg";
+import meNgorongoro from "../assets/gallery/me_ngorongoro.jpg";
+import ngorongoro2013Group from "../assets/gallery/ngorongoro_2013_group.jpg";
+import sunriseKili from "../assets/gallery/sunrise_kili.jpg";
+import sunriseTowardsMwaenzi from "../assets/gallery/sunrise_towards_mwaenzi.jpg";
+import uhuru2023 from "../assets/gallery/uhuru_2023.jpg";
+
 const galleryItems = [
   {
     image: jeremyCheetahImage,
@@ -27,6 +38,24 @@ const galleryItems = [
     image: jeremyZebraImage,
     alt: "Zebra face-on in the Ngorongoro Crater, photographed by Jeremy Early",
     caption: "Face to Face — Ngorongoro Crater",
+    category: "safari",
+  },
+  {
+    image: hotAirBalloonSerengeti,
+    alt: "Sunrise hot air balloon ride over the Serengeti plains",
+    caption: "Serengeti Balloon Sunrise",
+    category: "safari",
+  },
+  {
+    image: meNgorongoro,
+    alt: "Jeremy in the Ngorongoro Crater savanna",
+    caption: "Jeremy in Ngorongoro",
+    category: "safari",
+  },
+  {
+    image: ngorongoro2013Group,
+    alt: "Group photo from the 2013 Ngorongoro Crater expedition",
+    caption: "Ngorongoro Crater 2013 Group",
     category: "safari",
   },
   {
@@ -54,24 +83,6 @@ const galleryItems = [
     category: "safari",
   },
   {
-    image: img7728,
-    alt: "Adventure moment",
-    caption: "Grandfather Mt. Cliffs Pt. 1",
-    category: "local",
-  },
-  {
-    image: img7739,
-    alt: "Adventure moment",
-    caption: "Grandfather Mt. Profile Trail",
-    category: "local",
-  },
-  {
-    image: img3DFA,
-    alt: "Adventure moment",
-    caption: "Grandfather Mt. Cliffs Pt. 2",
-    category: "local",
-  },
-  {
     image: img6564,
     alt: "Adventure moment",
     caption: "Monkey Hugs",
@@ -95,10 +106,67 @@ const galleryItems = [
     caption: "The Council",
     category: "safari",
   },
+  // Kilimanjaro category
+  {
+    image: barrafuWall2,
+    alt: "Trekkers ascending the rugged trail on Barafu Wall",
+    caption: "Traversing Barafu Wall",
+    category: "kilimanjaro",
+  },
+  {
+    image: barrafuWallPorter,
+    alt: "Local porter carrying gear up the steep Barafu Wall",
+    caption: "Barafu Wall Porter",
+    category: "kilimanjaro",
+  },
+  {
+    image: joshAndMe,
+    alt: "Jeremy and Josh holding a flag at the Uhuru Peak summit sign of Mount Kilimanjaro",
+    caption: "Jeremy & Josh on the Summit",
+    category: "kilimanjaro",
+  },
+  {
+    image: sunriseKili,
+    alt: "Golden sunrise casting long shadows over the clouds from Mount Kilimanjaro",
+    caption: "Kilimanjaro Sunrise",
+    category: "kilimanjaro",
+  },
+  {
+    image: sunriseTowardsMwaenzi,
+    alt: "First morning rays reflecting off Mawenzi Peak in the distance",
+    caption: "Sunrise Towards Mawenzi Peak",
+    category: "kilimanjaro",
+  },
+  {
+    image: uhuru2023,
+    alt: "Group photo at the Uhuru Peak summit sign during the 2023 expedition",
+    caption: "Uhuru Peak 2023 Expedition",
+    category: "kilimanjaro",
+  },
+  // Local category
+  {
+    image: img7728,
+    alt: "Adventure moment",
+    caption: "Grandfather Mt. Cliffs Pt. 1",
+    category: "local",
+  },
+  {
+    image: img7739,
+    alt: "Adventure moment",
+    caption: "Grandfather Mt. Profile Trail",
+    category: "local",
+  },
+  {
+    image: img3DFA,
+    alt: "Adventure moment",
+    caption: "Grandfather Mt. Cliffs Pt. 2",
+    category: "local",
+  },
 ];
 
 const categories = [
   { id: "all", label: "All" },
+  { id: "kilimanjaro", label: "Kilimanjaro" },
   { id: "safari", label: "Safari" },
   { id: "local", label: "Local Trips" },
 ];
@@ -303,6 +371,7 @@ const categories = [
   .gallery-grid {
     columns: 2;
     column-gap: var(--space-lg);
+    min-height: 500px;
   }
 
   .gallery-item {
