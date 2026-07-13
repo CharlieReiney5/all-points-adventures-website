@@ -9,6 +9,7 @@ groupSize: "4–12"
 heroImage: "../../assets/trips/forney-creek.jpg"
 featured: true
 dates: "November 14–15, 2026"
+startDate: "2026-11-14"
 summary: "Follow the remote Forney Creek drainage deep into the Great Smoky Mountains National Park on this late-season overnight — a wild, peaceful escape before winter sets in."
 highlights:
   - "Deep backcountry experience in one of America's most visited parks"

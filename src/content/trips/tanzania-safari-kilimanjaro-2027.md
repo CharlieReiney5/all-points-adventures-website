@@ -9,6 +9,7 @@ groupSize: "8–12"
 heroImage: "../../assets/gallery/serengeti_sweeping_landscape.jpg"
 featured: true
 dates: "June 13–25, 2027"
+startDate: "2027-06-13"
 gallery:
   - "../../assets/gallery/sunrise_towards_mwaenzi.jpg"
   - "../../assets/gallery/uhuru_2023.jpg"

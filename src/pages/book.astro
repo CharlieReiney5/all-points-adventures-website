@@ -2,7 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
-const allTrips = await getCollection('trips');
+const allTrips = (await getCollection('trips')).sort((a, b) => {
+  const dateA = a.data.startDate || '';
+  const dateB = b.data.startDate || '';
+  return dateA.localeCompare(dateB);
+});
 
 // Prepare trip details for JavaScript
 const tripDetails = allTrips.map(trip => {

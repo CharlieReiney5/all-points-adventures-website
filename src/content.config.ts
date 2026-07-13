@@ -14,6 +14,7 @@ const trips = defineCollection({
     heroImage: image(),
     featured: z.boolean().default(false),
     dates: z.string().optional(),
+    startDate: z.string().optional(),
     imagePosition: z.string().optional(),
     gallery: z.array(image()).optional(),
     summary: z.string(),

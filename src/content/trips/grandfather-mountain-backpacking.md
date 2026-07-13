@@ -9,6 +9,7 @@ groupSize: "4–12"
 heroImage: "../../assets/trips/grandfather-mountain.jpg"
 featured: true
 dates: "October 3–4, 2026"
+startDate: "2026-10-03"
 summary: "Explore the rugged ridgelines and sweeping Blue Ridge views of Grandfather Mountain State Park on this overnight backpacking adventure just a few hours from Charlotte."
 highlights:
   - "Hike the iconic ridge trail with panoramic Blue Ridge views"

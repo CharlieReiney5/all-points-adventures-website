@@ -11,7 +11,13 @@ import jeremyZebraImage from '../assets/gallery/jeremy_zebra.jpg';
 
 // Featured trips — pulled from content collection
 const allTrips = await getCollection('trips');
-const featuredTrips = allTrips.filter(t => t.data.featured);
+const featuredTrips = allTrips
+  .filter(t => t.data.featured)
+  .sort((a, b) => {
+    const dateA = a.data.startDate || '';
+    const dateB = b.data.startDate || '';
+    return dateA.localeCompare(dateB);
+  });
 
 // Value props
 const values = [
@@ -84,15 +90,15 @@ const testimonials = [
       </div>
       <div class="hero__stats">
         <div class="hero__stat">
-          <span class="hero__stat-number">200+</span>
-          <span class="hero__stat-label">Summits Reached</span>
+          <span class="hero__stat-number">800+</span>
+          <span class="hero__stat-label">Days/Nights Camping</span>
         </div>
         <div class="hero__stat">
           <span class="hero__stat-number">10+</span>
           <span class="hero__stat-label">Tanzania Expeditions</span>
         </div>
         <div class="hero__stat">
-          <span class="hero__stat-number">12+</span>
+          <span class="hero__stat-number">20+</span>
           <span class="hero__stat-label">Years Experience</span>
         </div>
       </div>

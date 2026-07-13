@@ -6,7 +6,11 @@ import TripCard from '../../components/TripCard.astro';
 
 import heroImage from '../../assets/gallery/sunrise_kili.jpg';
 
-const allTrips = await getCollection('trips');
+const allTrips = (await getCollection('trips')).sort((a, b) => {
+  const dateA = a.data.startDate || '';
+  const dateB = b.data.startDate || '';
+  return dateA.localeCompare(dateB);
+});
 
 const categories = [
   { id: 'all', label: 'All Adventures', emoji: '🌍' },
