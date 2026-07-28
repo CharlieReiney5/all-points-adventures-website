@@ -135,9 +135,8 @@ const categoryLabels: Record<string, string> = {
               <button type="submit" class="btn btn--outline btn--lg trip-sidebar__btn" style="width: 100%;">Send Inquiry</button>
             </form>
             <div style="margin-top: var(--space-md); border-top: 1px solid var(--color-border-light); padding-top: var(--space-md); width: 100%;">
-              <a href={`/book?trip=${trip.id}`} class="btn btn--primary btn--lg" style="display: block; text-align: center; width: 100%;">Book & Pay Online</a>
+              <button disabled class="btn btn--primary btn--lg" style="display: block; text-align: center; width: 100%; opacity: 0.7; cursor: not-allowed;">Online payments coming soon</button>
             </div>
-            <p class="trip-sidebar__note" style="margin-top: var(--space-sm);">Secure payment via credit card or bank transfer.</p>
           </div>
 
           {trip.data.includes && (
