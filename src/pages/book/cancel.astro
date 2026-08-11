@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Payment Cancelled" description="Your payment was not completed. You can try booking again.">
+  <div class="booking-page">
+    <div class="container booking-container">
+      <div class="cancel-receipt">
+        <div class="cancel-card">
+          <div class="cancel-icon">✕</div>
+          <h1 class="cancel-title">Payment Cancelled</h1>
+          <p class="cancel-subtitle">No worries — your payment was not processed and you have not been charged.</p>
+
+          <div class="cancel-divider"></div>
+
+          <div class="cancel-info">
+            <h3>Changed your mind?</h3>
+            <p>If you experienced an issue during checkout or have questions about a trip, feel free to reach out to us. We're happy to help!</p>
+          </div>
+
+          <div class="cancel-actions">
+            <a href="/book" class="btn btn--primary">Try Booking Again</a>
+            <a href="/contact" class="btn btn--outline">Contact Us</a>
+            <a href="/trips" class="btn btn--outline">Browse Trips</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .booking-page {
+    min-height: 100vh;
+    padding: 3rem 1rem;
+    background: linear-gradient(135deg, #0a1628 0%, #1a2a4a 50%, #0d1f3c 100%);
+  }
+
+  .booking-container {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cancel-receipt {
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .cancel-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1.5rem;
+    padding: 3rem 2.5rem;
+    text-align: center;
+  }
+
+  .cancel-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(239, 68, 68, 0.15);
+    border: 2px solid rgba(239, 68, 68, 0.4);
+    color: #ef4444;
+    font-size: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+  }
+
+  .cancel-title {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .cancel-subtitle {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.05rem;
+    margin-bottom: 0;
+  }
+
+  .cancel-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 2rem 0;
+  }
+
+  .cancel-info {
+    text-align: left;
+    margin-bottom: 1rem;
+  }
+
+  .cancel-info h3 {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .cancel-info p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .cancel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+
+  .btn--primary {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #000;
+  }
+
+  .btn--primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
+  }
+
+  .btn--outline {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .btn--outline:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .cancel-card { padding: 2rem 1.5rem; }
+    .cancel-title { font-size: 1.5rem; }
+    .cancel-actions { flex-direction: column; }
+    .btn { width: 100%; }
+  }
+</style>

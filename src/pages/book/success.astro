@@ -1,0 +1,322 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Stripe from 'stripe';
+
+export const prerender = false;
+
+const sessionId = Astro.url.searchParams.get('session_id');
+
+let session: any = null;
+let error = '';
+
+if (sessionId) {
+  const secretKey = import.meta.env.STRIPE_SECRET_KEY;
+  if (secretKey) {
+    try {
+      const stripe = new Stripe(secretKey);
+      session = await stripe.checkout.sessions.retrieve(sessionId, {
+        expand: ['line_items', 'payment_intent'],
+      });
+    } catch (e: any) {
+      error = 'Unable to retrieve booking details. Please check your email for confirmation.';
+    }
+  }
+}
+
+const customerName = session?.metadata?.customer_name || 'Adventurer';
+const tripId = session?.metadata?.trip_id || '';
+const tripDates = session?.metadata?.trip_dates || '';
+const travelers = session?.metadata?.travelers || '1';
+const paymentType = session?.metadata?.payment_type || 'full';
+const amountTotal = session?.amount_total ? (session.amount_total / 100) : 0;
+const customerEmail = session?.customer_email || '';
+const paymentIntent = session?.payment_intent as any;
+const receiptUrl = paymentIntent?.charges?.data?.[0]?.receipt_url || '';
+
+// Friendly trip name from line items
+const tripName = session?.line_items?.data?.[0]?.description || 'Your Adventure';
+
+const today = new Date();
+const formattedDate = today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BaseLayout title="Booking Confirmed!" description="Your adventure has been booked successfully with All Points Adventures.">
+  <div class="booking-page">
+    <div class="container booking-container">
+      <div class="success-receipt">
+        <div class="receipt-card">
+          <div class="success-icon">✓</div>
+          <h1 class="receipt-title">Adventure Booked!</h1>
+          <p class="receipt-subtitle">Your payment was successful, and your spot is officially reserved.</p>
+
+          {paymentType === 'deposit' && (
+            <div class="deposit-notice">
+              <span class="deposit-icon">💰</span>
+              <p>This was a <strong>$500 deposit</strong> to reserve your spot. The remaining balance will be due before your trip. Jeremy will follow up with details.</p>
+            </div>
+          )}
+
+          <div class="receipt-divider"></div>
+
+          <div class="receipt-details">
+            <h3 class="receipt-section-title">Order Details</h3>
+            <div class="receipt-grid">
+              <div>
+                <span class="receipt-label">Confirmation</span>
+                <strong class="receipt-value">{sessionId ? sessionId.slice(-12).toUpperCase() : 'N/A'}</strong>
+              </div>
+              <div>
+                <span class="receipt-label">Date</span>
+                <strong class="receipt-value">{formattedDate}</strong>
+              </div>
+              <div>
+                <span class="receipt-label">Trip</span>
+                <strong class="receipt-value">{tripName}</strong>
+              </div>
+              {tripDates && (
+                <div>
+                  <span class="receipt-label">Trip Dates</span>
+                  <strong class="receipt-value">{tripDates}</strong>
+                </div>
+              )}
+              <div>
+                <span class="receipt-label">Travelers</span>
+                <strong class="receipt-value">{travelers} Guest(s)</strong>
+              </div>
+              <div>
+                <span class="receipt-label">{paymentType === 'deposit' ? 'Deposit Paid' : 'Total Paid'}</span>
+                <strong class="receipt-value receipt-value--total">${amountTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="receipt-divider"></div>
+
+          <div class="receipt-next-steps">
+            <h3>What Happens Next?</h3>
+            <ol>
+              <li><strong>Check Your Inbox:</strong> A payment confirmation has been sent to <strong>{customerEmail}</strong> from Stripe with your receipt.</li>
+              <li><strong>Pre-Trip Briefing:</strong> Lead Guide Jeremy Early will email you a complete trip briefing package including a detailed gear list, physical training suggestions, and meeting coordinates.</li>
+              <li><strong>Get Ready:</strong> If you need to rent any gear (backpacking packs, sleeping bags, or outerwear are available to rent), reply directly to the confirmation email.</li>
+            </ol>
+          </div>
+
+          <div class="receipt-actions">
+            {receiptUrl && (
+              <a href={receiptUrl} target="_blank" rel="noopener noreferrer" class="btn btn--outline">View Stripe Receipt</a>
+            )}
+            <button onclick="window.print()" class="btn btn--outline">Print Receipt</button>
+            <a href="/trips" class="btn btn--primary">Explore More Trips</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .booking-page {
+    min-height: 100vh;
+    padding: 3rem 1rem;
+    background: linear-gradient(135deg, #0a1628 0%, #1a2a4a 50%, #0d1f3c 100%);
+  }
+
+  .booking-container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .success-receipt {
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .receipt-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1.5rem;
+    padding: 3rem 2.5rem;
+    text-align: center;
+  }
+
+  .success-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    font-size: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 8px 32px rgba(34, 197, 94, 0.3);
+    animation: scaleIn 0.5s ease-out 0.2s both;
+  }
+
+  .receipt-title {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .receipt-subtitle {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+  }
+
+  .deposit-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    text-align: left;
+    padding: 1rem 1.25rem;
+    background: rgba(234, 179, 8, 0.1);
+    border: 1px solid rgba(234, 179, 8, 0.3);
+    border-radius: 0.75rem;
+    margin: 1rem 0 0;
+  }
+
+  .deposit-notice .deposit-icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .deposit-notice p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .receipt-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 1.5rem 0;
+  }
+
+  .receipt-details {
+    text-align: left;
+  }
+
+  .receipt-section-title {
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .receipt-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .receipt-label {
+    display: block;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.8rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .receipt-value {
+    color: #fff;
+    font-size: 0.95rem;
+    word-break: break-all;
+  }
+
+  .receipt-value--total {
+    color: #22c55e;
+    font-size: 1.25rem;
+  }
+
+  .receipt-next-steps {
+    text-align: left;
+    margin-top: 0.5rem;
+  }
+
+  .receipt-next-steps h3 {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .receipt-next-steps ol {
+    padding-left: 1.25rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .receipt-next-steps li {
+    margin-bottom: 0.75rem;
+  }
+
+  .receipt-next-steps strong {
+    color: #fff;
+  }
+
+  .receipt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+
+  .btn--primary {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #000;
+  }
+
+  .btn--primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
+  }
+
+  .btn--outline {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .btn--outline:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @media (max-width: 600px) {
+    .receipt-card { padding: 2rem 1.5rem; }
+    .receipt-grid { grid-template-columns: 1fr; }
+    .receipt-title { font-size: 1.5rem; }
+    .receipt-actions { flex-direction: column; }
+    .btn { width: 100%; }
+  }
+</style>

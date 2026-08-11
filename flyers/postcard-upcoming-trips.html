@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Points Adventures — Upcoming Trips Postcard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Reset & Print ---------- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @page {
+      size: 6in 4in;
+      margin: 0;
+    }
+
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .postcard { box-shadow: none; }
+    }
+
+    /* ---------- Page ---------- */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #1a1d23;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        min-height: auto;
+      }
+    }
+
+    .postcard {
+      width: 6in;
+      height: 4in;
+      max-height: 4in;
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+    }
+
+    /* ---------- Background Landscape ---------- */
+    .bg-landscape {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+    }
+
+    /* Gradient overlays for readability */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          to right,
+          rgba(20, 14, 56, 0.92) 0%,
+          rgba(20, 14, 56, 0.82) 52%,
+          rgba(20, 14, 56, 0.35) 75%,
+          rgba(20, 14, 56, 0.10) 100%
+        );
+      z-index: 1;
+    }
+
+    .overlay::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(20, 14, 56, 0.20) 0%,
+          transparent 25%,
+          transparent 65%,
+          rgba(20, 14, 56, 0.45) 100%
+        );
+    }
+
+    /* ---------- Content Layout ---------- */
+    .content {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      padding: 0.15in 0.25in 0.12in;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.04in;
+      flex-shrink: 0;
+    }
+
+    .logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-lockup img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      flex-shrink: 0;
+    }
+
+    .logo-title {
+      font-family: 'Outfit', sans-serif;
+      line-height: 1;
+    }
+
+    .logo-title .name {
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+      display: block;
+    }
+
+    .logo-title .sub {
+      font-size: 6.5px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #F7C340;
+      display: block;
+      margin-top: 0;
+    }
+
+    .tagline {
+      font-family: 'Outfit', sans-serif;
+      font-size: 7px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .main-body {
+      flex: 1;
+      display: flex;
+      gap: 0.15in;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Left column: trip info */
+    .trips-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.02in;
+    }
+
+    .headline {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.03in;
+    }
+
+    .headline em {
+      font-style: normal;
+      background: linear-gradient(90deg, #F7C340, #f0a500);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .custom-callout {
+      margin-top: 4px;
+      padding: 3px 8px;
+      background: rgba(247, 195, 64, 0.10);
+      border: 1px solid rgba(247, 195, 64, 0.25);
+      border-radius: 4px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 7px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.35;
+    }
+
+    .custom-callout strong {
+      color: #F7C340;
+      font-weight: 700;
+    }
+
+    /* Trip list items */
+    .trip-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .trip-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 3px 7px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 5px;
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(6px);
+    }
+
+    .trip-accent {
+      width: 2.5px;
+      height: 100%;
+      min-height: 20px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      align-self: stretch;
+    }
+
+    .trip-accent--1 { background: #7B68EE; }
+    .trip-accent--2 { background: #E0579A; }
+    .trip-accent--3 { background: #F7C340; }
+
+    .trip-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .trip-date {
+      font-family: 'Outfit', sans-serif;
+      font-size: 6.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .trip-date--1 { color: #A99BFF; }
+    .trip-date--2 { color: #F28CB8; }
+    .trip-date--3 { color: #F7C340; }
+
+    .trip-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      margin-top: 0;
+    }
+
+    .trip-meta {
+      font-size: 6.5px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .trip-meta .dot {
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      flex-shrink: 0;
+    }
+
+    /* ---------- Right column: QR + CTA ---------- */
+    .qr-col {
+      width: 1.2in;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .qr-frame {
+      background: #fff;
+      border-radius: 6px;
+      padding: 4px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+
+    .qr-frame img {
+      width: 68px;
+      height: 68px;
+      display: block;
+      border-radius: 3px;
+    }
+
+    .qr-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .qr-cta {
+      font-family: 'Outfit', sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .qr-url {
+      font-family: 'Outfit', sans-serif;
+      font-size: 7.5px;
+      font-weight: 600;
+      color: #F7C340;
+      letter-spacing: 0.02em;
+      text-align: center;
+    }
+
+    .bottom-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.03in;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: auto;
+      flex-shrink: 0;
+    }
+
+    .bottom-strip p {
+      font-size: 6.5px;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .bottom-strip a {
+      color: #F7C340;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .bottom-contact {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bottom-contact span {
+      font-size: 6.5px;
+      color: rgba(255,255,255,0.4);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="postcard">
+
+  <!-- ===== BACKGROUND LANDSCAPE ===== -->
+  <img class="bg-landscape" src="../src/assets/hero/kilimanjaro-sunrise.png" alt="Kilimanjaro at sunrise with acacia trees">
+  <div class="overlay"></div>
+
+  <!-- ===== CONTENT ===== -->
+  <div class="content">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="logo-lockup">
+        <img src="../src/assets/logo.png" alt="All Points Adventures logo">
+        <div class="logo-title">
+          <span class="name">All Points</span>
+          <span class="sub">Adventures</span>
+        </div>
+      </div>
+      <span class="tagline">allpoints-adv.com</span>
+    </div>
+
+    <!-- Main Body -->
+    <div class="main-body">
+
+      <!-- Trips Column -->
+      <div class="trips-col">
+        <h1 class="headline"><em>Adventures</em> on the Horizon</h1>
+
+        <ul class="trip-list">
+          <!-- Trip 1: Grandfather Mountain -->
+          <li class="trip-item">
+            <div class="trip-accent trip-accent--1"></div>
+            <div class="trip-info">
+              <p class="trip-date trip-date--1">Oct 3–4, 2026</p>
+              <p class="trip-name">Backpacking Grandfather Mountain</p>
+              <p class="trip-meta">
+                📍 North Carolina
+                <span class="dot"></span>
+                Moderate · 2 Days · $150
+              </p>
+            </div>
+          </li>
+
+          <!-- Trip 2: Forney Creek -->
+          <li class="trip-item">
+            <div class="trip-accent trip-accent--2"></div>
+            <div class="trip-info">
+              <p class="trip-date trip-date--2">Nov 14–15, 2026</p>
+              <p class="trip-name">Backpacking Forney Creek — Smokies</p>
+              <p class="trip-meta">
+                📍 North Carolina
+                <span class="dot"></span>
+                Moderate · 2 Days · $150
+              </p>
+            </div>
+          </li>
+
+          <!-- Trip 3: Tanzania -->
+          <li class="trip-item">
+            <div class="trip-accent trip-accent--3"></div>
+            <div class="trip-info">
+              <p class="trip-date trip-date--3">Jun 13–25, 2027</p>
+              <p class="trip-name">Serengeti Safari & Kilimanjaro Summit</p>
+              <p class="trip-meta">
+                📍 Tanzania, East Africa
+                <span class="dot"></span>
+                Challenging · 13 Days · $7,750
+              </p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="custom-callout">
+          <strong>Interested in a custom trip?</strong> We build private adventures for groups of any size. Reach out to start planning.
+        </div>
+      </div>
+
+      <!-- QR Column -->
+      <div class="qr-col">
+        <p class="qr-cta">Scan to explore<br>trips & sign up</p>
+        <div class="qr-frame">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fallpoints-adv.com%2Ftrips%2F&format=png&margin=6" alt="QR code — scan to view trips at allpoints-adv.com/trips/">
+        </div>
+        <span class="qr-label">Scan Me</span>
+        <p class="qr-url">allpoints-adv.com/trips/</p>
+      </div>
+
+    </div>
+
+    <!-- Bottom Strip -->
+    <div class="bottom-strip">
+      <p>Questions? <a href="mailto:jeremy@allpoints-adv.com">jeremy@allpoints-adv.com</a></p>
+      <div class="bottom-contact">
+        <span>📞 (704) 582-9501</span>
+        <span>🌐 allpoints-adv.com</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

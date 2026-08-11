@@ -15,6 +15,8 @@ pnpm-debug.log*
 
 # environment variables
 .env
+.env.*
+!.env.example
 .env.production
 
 # macOS-specific files
@@ -25,4 +27,18 @@ pnpm-debug.log*
 
 # netlify folder
 .netlify/
+
+# AI agents and workspace configurations
+.*
+!/.gitignore
+!/.env.example
+!/astro.config.mjs
+!/package.json
+!/pnpm-lock.yaml
+
+# Local data and agent outputs
+/data/
+/agent/
+/skills/
+/skills-lock.json
 
