@@ -8,7 +8,7 @@ const trips = defineCollection({
     category: z.enum(['kilimanjaro', 'safari', 'local']),
     destination: z.string(),
     duration: z.string(),
-    difficulty: z.enum(['Easy', 'Moderate', 'Challenging']),
+    difficulty: z.enum(['Easy', 'Moderate', 'Challenging', 'Strenuous']),
     price: z.string(),
     groupSize: z.string(),
     heroImage: image(),

@@ -3,7 +3,7 @@ title: "Backpacking Forney Creek — Great Smoky Mountains"
 category: local
 destination: "North Carolina"
 duration: "2 days"
-difficulty: "Moderate"
+difficulty: "Strenuous"
 price: "$150"
 groupSize: "4–12"
 heroImage: "../../assets/trips/forney-creek.jpg"
