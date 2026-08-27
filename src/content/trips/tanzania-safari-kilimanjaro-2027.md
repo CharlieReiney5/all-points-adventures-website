@@ -3,7 +3,7 @@ title: "Serengeti Safari & Kilimanjaro Summit — Tanzania"
 category: kilimanjaro
 destination: "Tanzania, East Africa"
 duration: "13 days"
-difficulty: "Challenging"
+difficulty: "Strenuous"
 price: "$7,750 (excluding airfare)"
 groupSize: "8–12"
 heroImage: "../../assets/gallery/serengeti_sweeping_landscape.jpg"
