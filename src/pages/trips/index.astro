@@ -3,14 +3,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import TripCard from '../../components/TripCard.astro';
+import { splitTrips } from '../../utils/trips';
 
 import heroImage from '../../assets/gallery/sunrise_kili.jpg';
 
-const allTrips = (await getCollection('trips')).sort((a, b) => {
-  const dateA = a.data.startDate || '';
-  const dateB = b.data.startDate || '';
-  return dateA.localeCompare(dateB);
-});
+const { upcoming: allTrips, past: pastTrips } = splitTrips(await getCollection('trips'));
 
 const categories = [
   { id: 'all', label: 'All Adventures', emoji: '🌍' },
@@ -52,7 +49,10 @@ const categories = [
 
       <!-- Stats Bar -->
       <div class="trips-stats reveal">
-        <span class="trips-stats__count" id="trips-count">{allTrips.length} adventures available</span>
+        <span class="trips-stats__count" id="trips-count">{allTrips.length} adventure{allTrips.length !== 1 ? 's' : ''} available</span>
+        {pastTrips.length > 0 && (
+          <a href="#past-trips" class="trips-stats__past-link" id="past-trips-link">See past trips ↓</a>
+        )}
       </div>
 
       <!-- Trip Cards Grid -->
@@ -77,11 +77,43 @@ const categories = [
       </div>
 
       <!-- No Results -->
-      <div class="trips-empty" id="trips-empty" style="display: none;">
+      <div class="trips-empty" id="trips-empty" style={allTrips.length === 0 ? '' : 'display: none;'}>
         <p>No trips found in this category. <a href="/contact">Contact us</a> to plan a custom adventure!</p>
       </div>
     </div>
   </section>
+
+  <!-- Past Trips -->
+  {pastTrips.length > 0 && (
+    <section class="section past-trips" id="past-trips">
+      <div class="container">
+        <div class="past-trips__header">
+          <h2>Past Trips</h2>
+          <p>Adventures we've already completed. Like what you see? <a href="/contact">Get in touch</a> about running one again.</p>
+        </div>
+        <div class="trips-grid">
+          {pastTrips.map(trip => (
+            <div class="trip-grid-item trip-grid-item--past">
+              <TripCard
+                title={trip.data.title}
+                destination={trip.data.destination}
+                duration={trip.data.duration}
+                difficulty={trip.data.difficulty}
+                price={trip.data.price}
+                image={trip.data.heroImage}
+                slug={trip.id}
+                category={trip.data.category}
+                summary={trip.data.summary}
+                dates={trip.data.dates}
+                imagePosition={trip.data.imagePosition}
+                past
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- CTA -->
   <section class="trips-cta" id="trips-cta">
@@ -208,6 +240,30 @@ const categories = [
     color: var(--color-text-lighter);
     font-weight: 500;
   }
+
+  .trips-stats__past-link {
+    display: block;
+    margin-top: var(--space-xs);
+    font-size: var(--text-sm);
+    color: var(--color-text-lighter);
+    text-decoration: underline;
+  }
+
+  .trips-stats__past-link:hover { color: var(--color-primary); }
+
+  /* --- Past Trips --- */
+  .past-trips {
+    scroll-margin-top: var(--header-height);
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .past-trips__header {
+    text-align: center;
+    margin-bottom: var(--space-2xl);
+  }
+
+  .past-trips__header h2 { margin-bottom: var(--space-sm); }
+  .past-trips__header p { color: var(--color-text-light); margin-bottom: 0; }
 
   /* --- Grid --- */
   .trips-grid {

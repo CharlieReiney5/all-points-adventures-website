@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
+import { isPastTrip } from '../../utils/trips';
 
 export async function getStaticPaths() {
   const trips = await getCollection('trips');
@@ -13,6 +14,7 @@ export async function getStaticPaths() {
 
 const { trip } = Astro.props;
 const { Content } = await render(trip);
+const past = isPastTrip(trip);
 
 const difficultyColors: Record<string, string> = {
   'Easy': '--color-primary',
@@ -47,6 +49,7 @@ const categoryLabels: Record<string, string> = {
       <div class="trip-hero__badges">
         <span class="tag">{categoryLabels[trip.data.category] || trip.data.category}</span>
         <span class="tag tag--gold">{trip.data.difficulty}</span>
+        {past && <span class="tag">Completed</span>}
       </div>
       <h1 class="trip-hero__title">{trip.data.title}</h1>
       <p class="trip-hero__summary">{trip.data.summary}</p>
@@ -115,6 +118,14 @@ const categoryLabels: Record<string, string> = {
 
         <!-- Sidebar -->
         <aside class="trip-sidebar reveal">
+          {past ? (
+            <div class="trip-sidebar__card trip-sidebar__card--cta">
+              <h3 class="trip-sidebar__title">This Trip Has Wrapped</h3>
+              <p class="trip-sidebar__text">This adventure ran {trip.data.dates}. Interested in a future departure?</p>
+              <a href="/contact" class="btn btn--outline btn--lg trip-sidebar__btn" style="width: 100%; text-align: center;">Ask About Future Trips</a>
+              <a href="/trips" class="trip-back__link" style="display: block; margin-top: var(--space-md);">See upcoming trips</a>
+            </div>
+          ) : (
           <div class="trip-sidebar__card trip-sidebar__card--cta">
             <h3 class="trip-sidebar__title">Ready to Go?</h3>
             <p class="trip-sidebar__price">{trip.data.price}</p>
@@ -139,6 +150,7 @@ const categoryLabels: Record<string, string> = {
               <button disabled class="btn btn--primary btn--lg" style="display: block; text-align: center; width: 100%; opacity: 0.7; cursor: not-allowed;">Online payments coming soon</button>
             </div>
           </div>
+          )}
 
           {trip.data.includes && (
             <div class="trip-sidebar__card">

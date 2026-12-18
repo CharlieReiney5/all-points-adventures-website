@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import TripCard from '../components/TripCard.astro';
 import { getCollection } from 'astro:content';
+import { splitTrips } from '../utils/trips';
 
 // Import images
 import heroImage from '../assets/gallery/sunrise_kili.jpg';
@@ -10,14 +11,8 @@ import hikingImage from '../assets/trips/hiking-nc.png';
 import jeremyZebraImage from '../assets/gallery/jeremy_zebra.jpg';
 
 // Featured trips — pulled from content collection
-const allTrips = await getCollection('trips');
-const featuredTrips = allTrips
-  .filter(t => t.data.featured)
-  .sort((a, b) => {
-    const dateA = a.data.startDate || '';
-    const dateB = b.data.startDate || '';
-    return dateA.localeCompare(dateB);
-  });
+const { upcoming } = splitTrips(await getCollection('trips'));
+const featuredTrips = upcoming.filter(t => t.data.featured);
 
 // Value props
 const values = [

@@ -13,9 +13,10 @@ interface Props {
   summary: string;
   dates?: string;
   imagePosition?: string;
+  past?: boolean;
 }
 
-const { title, destination, duration, difficulty, price, image, slug, category, summary, dates, imagePosition = 'center' } = Astro.props;
+const { title, destination, duration, difficulty, price, image, slug, category, summary, dates, imagePosition = 'center', past = false } = Astro.props;
 
 const difficultyColors: Record<string, string> = {
   'Easy': 'tag',
@@ -25,7 +26,7 @@ const difficultyColors: Record<string, string> = {
 };
 ---
 
-<a href={`/trips/${slug}`} class="trip-card card" id={`trip-card-${slug}`}>
+<a href={`/trips/${slug}`} class={`trip-card card${past ? ' trip-card--past' : ''}`} id={`trip-card-${slug}`}>
   <div class="trip-card__image-wrapper">
     <Image
       src={image}
@@ -37,6 +38,7 @@ const difficultyColors: Record<string, string> = {
     />
     <div class="trip-card__overlay">
       <span class={difficultyColors[difficulty] || 'tag'}>{difficulty}</span>
+      {past && <span class="tag">Completed</span>}
     </div>
   </div>
   <div class="trip-card__content">
@@ -49,7 +51,7 @@ const difficultyColors: Record<string, string> = {
     <p class="trip-card__summary">{summary}</p>
     <div class="trip-card__footer">
       <span class="trip-card__price">{price}</span>
-      <span class="trip-card__cta">View Trip →</span>
+      <span class="trip-card__cta">{past ? 'View Recap →' : 'View Trip →'}</span>
     </div>
   </div>
 </a>
@@ -64,6 +66,8 @@ const difficultyColors: Record<string, string> = {
     background: var(--color-white);
     transition: all var(--transition-base);
   }
+
+  .trip-card--past .trip-card__image { filter: grayscale(0.5); }
 
   .trip-card:hover {
     transform: translateY(-6px);
