@@ -1,12 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import { splitTrips } from '../utils/trips';
 
-const allTrips = (await getCollection('trips')).sort((a, b) => {
-  const dateA = a.data.startDate || '';
-  const dateB = b.data.startDate || '';
-  return dateA.localeCompare(dateB);
-});
+const { upcoming: allTrips } = splitTrips(await getCollection('trips'));
 
 // Deposit threshold: trips >= $500 charge a $500 deposit; below $500 pay full price
 const DEPOSIT_THRESHOLD = 500;
